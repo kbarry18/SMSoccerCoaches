@@ -1,941 +1,139 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Southern Maryland Soccer Coaches Association - Girls Soccer</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap');
-        
-        body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: #4A101A;
-            color: #ffffff;
-        }
+<!-- SMSCA Maroon & Gold Header with Built-In Vector Crest (Zero External Image Files Needed) -->
+<style>
+  .smsca-hero-header {
+    background: linear-gradient(135deg, #5e1320 0%, #7a1c2b 60%, #4b0e18 100%);
+    color: #ffffff;
+    border-bottom: 5px solid #f4b915;
+    padding: 28px 20px;
+    font-family: Arial, Helvetica, sans-serif;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  }
+  .smsca-hero-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .smsca-crest-svg {
+    width: 112px;
+    height: 126px;
+    flex-shrink: 0;
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35));
+  }
+  .smsca-hero-text {
+    text-align: left;
+  }
+  .smsca-hero-eyebrow {
+    display: inline-block;
+    background: rgba(244, 185, 21, 0.16);
+    color: #f4b915;
+    border: 1px solid rgba(244, 185, 21, 0.5);
+    font-size: 0.78rem;
+    font-weight: bold;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 4px;
+    margin-bottom: 8px;
+  }
+  .smsca-hero-text h1 {
+    margin: 0 0 6px 0;
+    font-size: 1.95rem;
+    line-height: 1.15;
+    color: #ffffff;
+    letter-spacing: 0.3px;
+  }
+  .smsca-hero-text p {
+    margin: 0;
+    font-size: 1rem;
+    color: #f3e6e8;
+    line-height: 1.45;
+  }
+  @media (max-width: 680px) {
+    .smsca-hero-inner {
+      flex-direction: column;
+      text-align: center;
+      gap: 14px;
+    }
+    .smsca-hero-text {
+      text-align: center;
+    }
+    .smsca-crest-svg {
+      width: 96px;
+      height: 108px;
+    }
+    .smsca-hero-text h1 {
+      font-size: 1.55rem;
+    }
+  }
+</style>
 
-        /* Color Tokens matching SMSCA Palette */
-        .bg-maroon-dark { background-color: #4A101A; }
-        .bg-maroon-main { background-color: #611520; }
-        .bg-maroon-card { background-color: #781C28; }
-        .bg-maroon-light { background-color: #8F2432; }
-        
-        .bg-gold { background-color: #E0A100; }
-        .bg-gold-dark { background-color: #B88200; }
-        
-        .text-gold { color: #E0A100; }
-        .text-gold-light { color: #F5C542; }
-        .text-cream { color: #FFFDF7; }
+<header class="smsca-hero-header">
+  <div class="smsca-hero-inner">
 
-        .border-gold { border-color: #E0A100; }
-        .border-gold-subtle { border-color: rgba(224, 161, 0, 0.3); }
-        .border-maroon { border-color: #8F2432; }
+    <!-- Self-Contained SMSCA Hexagon Crest (Matches Maroon, White & Gold Logo) -->
+    <svg class="smsca-crest-svg" viewBox="0 0 300 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Southern Maryland Soccer Coaches Association Crest">
+      <defs>
+        <clipPath id="smsca-inner-hex">
+          <polygon points="150,24 268,92 268,248 150,316 32,248 32,92" />
+        </clipPath>
+      </defs>
 
-        .glow-gold {
-            box-shadow: 0 0 25px rgba(224, 161, 0, 0.25);
-        }
+      <!-- Outer Maroon Hexagon -->
+      <polygon points="150,6 284,83 284,257 150,334 16,257 16,83" fill="#7a1c2b" />
+      <!-- White Ring -->
+      <polygon points="150,14 277,87 277,253 150,326 23,253 23,87" fill="none" stroke="#ffffff" stroke-width="5" />
+      <!-- Gold Ring -->
+      <polygon points="150,21 271,91 271,249 150,319 29,249 29,91" fill="none" stroke="#f4b915" stroke-width="5" />
 
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-            height: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #4A101A;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #781C28;
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #E0A100;
-        }
-    </style>
-</head>
-<body class="min-h-screen pb-16">
+      <!-- Soccer Ball Top Half (Clipped inside inner hexagon) -->
+      <g clip-path="url(#smsca-inner-hex)">
+        <!-- White Soccer Ball Sphere -->
+        <circle cx="150" cy="112" r="68" fill="#ffffff" />
+        <!-- Center Pentagon -->
+        <polygon points="150,82 174,100 165,128 135,128 126,100" fill="#7a1c2b" />
+        <!-- Top Pentagon Edge -->
+        <polygon points="150,44 168,54 150,64 132,54" fill="#7a1c2b" />
+        <!-- Left Pentagon -->
+        <polygon points="94,88 110,98 104,122 84,116" fill="#7a1c2b" />
+        <!-- Right Pentagon -->
+        <polygon points="206,88 190,98 196,122 216,116" fill="#7a1c2b" />
+        <!-- Bottom Left Pentagon -->
+        <polygon points="116,144 134,142 138,162 114,166" fill="#7a1c2b" />
+        <!-- Bottom Right Pentagon -->
+        <polygon points="184,144 166,142 162,162 186,166" fill="#7a1c2b" />
+        <!-- Seam Lines -->
+        <g stroke="#7a1c2b" stroke-width="3.5" stroke-linecap="round">
+          <line x1="150" y1="82" x2="150" y2="62" />
+          <line x1="174" y1="100" x2="192" y2="98" />
+          <line x1="126" y1="100" x2="108" y2="98" />
+          <line x1="165" y1="128" x2="174" y2="144" />
+          <line x1="135" y1="128" x2="126" y2="144" />
+        </g>
+        <!-- Maroon Mask Below Ball for Clean Typography -->
+        <rect x="20" y="154" width="260" height="170" fill="#7a1c2b" />
+      </g>
 
-    <header class="bg-maroon-main border-b border-[#E0A100]/30 py-3 px-4 sm:px-8 sticky top-0 z-50 backdrop-blur-md bg-opacity-95 w-full">
-        <div class="w-full">
-            <!-- Section Navigation Buttons stretching full width -->
-            <div class="flex items-center bg-maroon-card p-1.5 rounded-xl border border-[#E0A100]/30 w-full overflow-x-auto gap-2 justify-between">
-                <button onclick="scrollToSection('current-results')" id="nav-current-results" class="nav-btn px-4 py-2.5 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-2 whitespace-nowrap bg-[#E0A100] text-[#4A101A] shadow-md flex-1">
-                    <i data-lucide="star" class="w-4 h-4"></i> 2026 All-Conference Team
-                </button>
-                <button onclick="scrollToSection('all-state')" id="nav-all-state" class="nav-btn px-4 py-2.5 rounded-lg text-xs font-bold text-[#E0A100] hover:text-white transition-all flex items-center justify-center gap-2 whitespace-nowrap flex-1">
-                    <i data-lucide="award" class="w-4 h-4"></i> SMAC All-State Archive
-                </button>
-                <button onclick="scrollToSection('award-winners')" id="nav-award-winners" class="nav-btn px-4 py-2.5 rounded-lg text-xs font-bold text-[#E0A100] hover:text-white transition-all flex items-center justify-center gap-2 whitespace-nowrap flex-1">
-                    <i data-lucide="history" class="w-4 h-4"></i> Previous Archives (2025 - 2019)
-                </button>
-            </div>
-        </div>
-    </header>
+      <!-- Crest Typography -->
+      <text x="150" y="176" text-anchor="middle" fill="#ffffff" font-family="Georgia, 'Times New Roman', serif" font-weight="bold" font-size="16.5" letter-spacing="0.4">SOUTHERN MARYLAND</text>
+      <text x="150" y="207" text-anchor="middle" fill="#f4b915" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="31" letter-spacing="1">SOCCER</text>
+      <text x="150" y="238" text-anchor="middle" fill="#f4b915" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="31" letter-spacing="1">COACHES</text>
+      <text x="150" y="261" text-anchor="middle" fill="#f4b915" font-family="Georgia, 'Times New Roman', serif" font-weight="bold" font-size="18.5" letter-spacing="0.8">ASSOCIATION</text>
 
-    <main class="max-w-[1480px] mx-auto px-4 sm:px-8 mt-8 space-y-16">
+      <!-- Three Stars (Left White, Center Gold, Right White) -->
+      <polygon points="116,271 119,279 127,279 121,284 123,292 116,287 109,292 111,284 105,279 113,279" fill="#ffffff" />
+      <polygon points="150,267 154,277 165,277 156,284 159,294 150,288 141,294 144,284 135,277 146,277" fill="#f4b915" />
+      <polygon points="184,271 187,279 195,279 189,284 191,292 184,287 177,292 179,284 173,279 181,279" fill="#ffffff" />
+    </svg>
 
-        <section class="bg-maroon-card rounded-2xl p-8 border border-[#E0A100]/40 glow-gold relative overflow-hidden text-center flex flex-col items-center justify-center gap-4">
-            <div class="absolute inset-0 bg-[radial-gradient(#E0A100_1px,transparent_1px)] [background-size:16px_16px] opacity-10 pointer-events-none"></div>
-            
-            <div class="space-y-3 relative z-10 w-full text-center">
-                <span class="inline-flex items-center gap-2 bg-[#E0A100]/15 text-[#E0A100] text-xs font-extrabold px-4 py-1.5 rounded-full border border-[#E0A100]/40 uppercase tracking-widest shadow-sm">
-                    SOUTHERN MARYLAND SOCCER COACHES ASSOCIATION
-                </span>
-                <h2 class="text-4xl sm:text-5xl font-black text-white tracking-tight">GIRLS SOCCER</h2>
-            </div>
-        </section>
-
-        <!-- MAIN SECTION: 2026 All-Conference Results -->
-        <section id="current-results" class="space-y-6 scroll-mt-24">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E0A100]/30 pb-4">
-                <div>
-                    <h2 class="text-2xl font-black text-white flex items-center gap-2">
-                        <i data-lucide="star" class="w-6 h-6 text-[#E0A100]"></i> 2026 SMSCA All-Conference Girls Soccer Results
-                    </h2>
-                    <p class="text-xs text-[#E0A100]/90 mt-1 font-medium">Official All-Conference Teams, Special Awards, and Honorable Mentions</p>
-                </div>
-            </div>
-
-            <!-- Special Awards Tiles -->
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div class="bg-maroon-card p-5 rounded-2xl border border-[#E0A100]/30 shadow-lg">
-                    <span class="text-[10px] font-bold text-[#E0A100] uppercase tracking-wider">Co-Players of the Year (POY)</span>
-                    <h4 class="text-base font-black text-white mt-1">Jada Moore & Piper Tarleton</h4>
-                    <span class="text-xs text-cream/80">McDonough (Sr.) & Leonardtown (Jr.)</span>
-                </div>
-                <div class="bg-maroon-card p-5 rounded-2xl border border-[#E0A100]/30 shadow-lg">
-                    <span class="text-[10px] font-bold text-[#E0A100] uppercase tracking-wider">Rookie of the Year (ROY)</span>
-                    <h4 class="text-lg font-black text-white mt-1">Ashlynn Williamson</h4>
-                    <span class="text-xs text-cream/80">Huntingtown (Fr.)</span>
-                </div>
-                <div class="bg-maroon-card p-5 rounded-2xl border border-[#E0A100]/30 shadow-lg">
-                    <span class="text-[10px] font-bold text-[#E0A100] uppercase tracking-wider">Coach of the Year (COY)</span>
-                    <h4 class="text-lg font-black text-white mt-1">Jen Henderson</h4>
-                    <span class="text-xs text-cream/80">Leonardtown</span>
-                </div>
-            </div>
-
-            <!-- First Team All-Conference -->
-            <div class="space-y-4 bg-maroon-main p-6 rounded-2xl border border-[#E0A100]/30 shadow-xl">
-                <h3 class="text-sm font-black uppercase text-[#E0A100] tracking-wider border-b border-[#E0A100]/20 pb-2">⭐ 2026 First Team All-Conference</h3>
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="mainFirstTeamGrid">
-                    <!-- JS populated -->
-                </div>
-            </div>
-
-            <!-- Second Team All-Conference -->
-            <div class="space-y-4 bg-maroon-main p-6 rounded-2xl border border-[#E0A100]/30 shadow-xl">
-                <h3 class="text-sm font-black uppercase text-[#E0A100] tracking-wider border-b border-[#E0A100]/20 pb-2">⚡ 2026 Second Team All-Conference</h3>
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="mainSecondTeamGrid">
-                    <!-- JS populated -->
-                </div>
-            </div>
-
-            <!-- Honorable Mention -->
-            <div class="space-y-4 bg-maroon-main p-6 rounded-2xl border border-[#E0A100]/30 shadow-xl">
-                <h3 class="text-sm font-black uppercase text-[#E0A100] tracking-wider border-b border-[#E0A100]/20 pb-2">🏅 2026 Honorable Mention Selections</h3>
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="mainHonorableMentionGrid">
-                    <!-- JS populated -->
-                </div>
-            </div>
-        </section>
-
-        <!-- All-State Archive of SMAC Schools -->
-        <section id="all-state" class="space-y-6 scroll-mt-24">
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#E0A100]/30 pb-4">
-                <div>
-                    <h2 class="text-2xl font-black text-white flex items-center gap-2">
-                        <i data-lucide="award" class="w-6 h-6 text-[#E0A100]"></i> SMAC All-State Archive (2013 - 2026)
-                    </h2>
-                    <p class="text-xs text-[#E0A100]/90 mt-1 font-medium">Maryland High School All-State Honorees from Southern Maryland Athletic Conference Schools</p>
-                </div>
-
-                <!-- Filters -->
-                <div class="flex flex-wrap items-center gap-2">
-                    <select id="allStateYearFilter" onchange="renderAllState()" class="bg-maroon-card text-white text-xs font-bold rounded-lg px-3 py-2 border border-[#E0A100]/40 focus:outline-none focus:ring-2 focus:ring-[#E0A100] cursor-pointer">
-                        <option value="ALL">All Years (2013–2026)</option>
-                        <option value="2026">2026 Season</option>
-                        <option value="2025">2025 Season</option>
-                        <option value="2024">2024 Season</option>
-                        <option value="2023">2023 Season</option>
-                        <option value="2022">2022 Season</option>
-                        <option value="2021">2021 Season</option>
-                        <option value="2019">2019 Season</option>
-                        <option value="2018">2018 Season</option>
-                        <option value="2017">2017 Season</option>
-                        <option value="2016">2016 Season</option>
-                        <option value="2015">2015 Season</option>
-                        <option value="2014">2014 Season</option>
-                        <option value="2013">2013 Season</option>
-                    </select>
-                    <select id="allStateSchoolFilter" onchange="renderAllState()" class="bg-maroon-card text-white text-xs font-bold rounded-lg px-3 py-2 border border-[#E0A100]/40 focus:outline-none focus:ring-2 focus:ring-[#E0A100] cursor-pointer">
-                        <option value="ALL">All SMAC Schools</option>
-                        <option value="Calvert">Calvert</option>
-                        <option value="Chopticon">Chopticon</option>
-                        <option value="Huntingtown">Huntingtown</option>
-                        <option value="La Plata">La Plata</option>
-                        <option value="Leonardtown">Leonardtown</option>
-                        <option value="McDonough">McDonough</option>
-                        <option value="Northern">Northern</option>
-                        <option value="Patuxent">Patuxent</option>
-                        <option value="Westlake">Westlake</option>
-                    </select>
-                </div>
-            </div>
-
-            <div class="bg-maroon-main rounded-2xl p-6 border border-[#E0A100]/30 shadow-xl space-y-6" id="allStateContainer">
-                <!-- JS populated -->
-            </div>
-        </section>
-
-        <!-- Previous Award Winners & Archives (2025, 2024, 2023, 2022, 2021, 2019) -->
-        <section id="award-winners" class="space-y-6 scroll-mt-24">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E0A100]/30 pb-4">
-                <div>
-                    <h2 class="text-2xl font-black text-white flex items-center gap-2">
-                        <i data-lucide="history" class="w-6 h-6 text-[#E0A100]"></i> Previous Award Winners & Archives
-                    </h2>
-                    <p class="text-xs text-[#E0A100]/90 mt-1 font-medium">Click a season year to view historical All-Conference Teams and honors</p>
-                </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
-                <button onclick="openSeasonArchive('2025')" class="bg-maroon-card hover:bg-[#E0A100] hover:text-[#4A101A] text-white p-6 rounded-2xl border border-[#E0A100]/40 transition-all flex flex-col items-center justify-center text-center group shadow-lg">
-                    <span class="text-3xl font-black text-[#E0A100] group-hover:text-[#4A101A] mb-1">2025</span>
-                    <span class="text-xs font-bold tracking-wider uppercase opacity-90">All-Conference & Awards</span>
-                    <span class="mt-3 text-[10px] bg-maroon-dark group-hover:bg-white/20 px-2.5 py-1 rounded-full font-bold flex items-center gap-1">
-                        <i data-lucide="external-link" class="w-3 h-3"></i> View Results
-                    </span>
-                </button>
-
-                <button onclick="openSeasonArchive('2024')" class="bg-maroon-card hover:bg-[#E0A100] hover:text-[#4A101A] text-white p-6 rounded-2xl border border-[#E0A100]/40 transition-all flex flex-col items-center justify-center text-center group shadow-lg">
-                    <span class="text-3xl font-black text-[#E0A100] group-hover:text-[#4A101A] mb-1">2024</span>
-                    <span class="text-xs font-bold tracking-wider uppercase opacity-90">All-Conference & Awards</span>
-                    <span class="mt-3 text-[10px] bg-maroon-dark group-hover:bg-white/20 px-2.5 py-1 rounded-full font-bold flex items-center gap-1">
-                        <i data-lucide="external-link" class="w-3 h-3"></i> View Results
-                    </span>
-                </button>
-
-                <button onclick="openSeasonArchive('2023')" class="bg-maroon-card hover:bg-[#E0A100] hover:text-[#4A101A] text-white p-6 rounded-2xl border border-[#E0A100]/40 transition-all flex flex-col items-center justify-center text-center group shadow-lg">
-                    <span class="text-3xl font-black text-[#E0A100] group-hover:text-[#4A101A] mb-1">2023</span>
-                    <span class="text-xs font-bold tracking-wider uppercase opacity-90">All-Conference & Awards</span>
-                    <span class="mt-3 text-[10px] bg-maroon-dark group-hover:bg-white/20 px-2.5 py-1 rounded-full font-bold flex items-center gap-1">
-                        <i data-lucide="external-link" class="w-3 h-3"></i> View Results
-                    </span>
-                </button>
-
-                <button onclick="openSeasonArchive('2022')" class="bg-maroon-card hover:bg-[#E0A100] hover:text-[#4A101A] text-white p-6 rounded-2xl border border-[#E0A100]/40 transition-all flex flex-col items-center justify-center text-center group shadow-lg">
-                    <span class="text-3xl font-black text-[#E0A100] group-hover:text-[#4A101A] mb-1">2022</span>
-                    <span class="text-xs font-bold tracking-wider uppercase opacity-90">All-Conference & Awards</span>
-                    <span class="mt-3 text-[10px] bg-maroon-dark group-hover:bg-white/20 px-2.5 py-1 rounded-full font-bold flex items-center gap-1">
-                        <i data-lucide="external-link" class="w-3 h-3"></i> View Results
-                    </span>
-                </button>
-
-                <button onclick="openSeasonArchive('2021')" class="bg-maroon-card hover:bg-[#E0A100] hover:text-[#4A101A] text-white p-6 rounded-2xl border border-[#E0A100]/40 transition-all flex flex-col items-center justify-center text-center group shadow-lg">
-                    <span class="text-3xl font-black text-[#E0A100] group-hover:text-[#4A101A] mb-1">2021</span>
-                    <span class="text-xs font-bold tracking-wider uppercase opacity-90">All-Conference & Awards</span>
-                    <span class="mt-3 text-[10px] bg-maroon-dark group-hover:bg-white/20 px-2.5 py-1 rounded-full font-bold flex items-center gap-1">
-                        <i data-lucide="external-link" class="w-3 h-3"></i> View Results
-                    </span>
-                </button>
-
-                <button onclick="openSeasonArchive('2019')" class="bg-maroon-card hover:bg-[#E0A100] hover:text-[#4A101A] text-white p-6 rounded-2xl border border-[#E0A100]/40 transition-all flex flex-col items-center justify-center text-center group shadow-lg">
-                    <span class="text-3xl font-black text-[#E0A100] group-hover:text-[#4A101A] mb-1">2019</span>
-                    <span class="text-xs font-bold tracking-wider uppercase opacity-90">All-Conference Team</span>
-                    <span class="mt-3 text-[10px] bg-maroon-dark group-hover:bg-white/20 px-2.5 py-1 rounded-full font-bold flex items-center gap-1">
-                        <i data-lucide="external-link" class="w-3 h-3"></i> View Results
-                    </span>
-                </button>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- Archive Modal for 2025, 2024, 2023, 2022, 2021 & 2019 -->
-    <div id="archiveModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4">
-        <div class="bg-maroon-main w-full max-w-4xl max-h-[90vh] rounded-3xl border-2 border-[#E0A100] shadow-2xl flex flex-col overflow-hidden animate-in fade-in zoom-in duration-200">
-            <div class="bg-maroon-card p-6 border-b border-[#E0A100]/30 flex items-center justify-between">
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-xl bg-[#E0A100] text-[#4A101A] flex items-center justify-center font-black text-lg">
-                        🏆
-                    </div>
-                    <div>
-                        <h3 class="text-xl font-black text-white" id="modalTitle">All-Conference Results</h3>
-                        <p class="text-xs text-[#E0A100] font-semibold">Official SMSCA Season Honors & Team Selections</p>
-                    </div>
-                </div>
-                <button onclick="closeSeasonArchive()" class="w-10 h-10 rounded-xl bg-maroon-dark text-[#E0A100] hover:bg-[#E0A100] hover:text-[#4A101A] flex items-center justify-center font-bold transition-all border border-[#E0A100]/30">
-                    <i data-lucide="x" class="w-5 h-5"></i>
-                </button>
-            </div>
-
-            <div class="p-6 overflow-y-auto space-y-8" id="modalBodyContent">
-                <!-- Populated dynamically -->
-            </div>
-
-            <div class="bg-maroon-card p-4 border-t border-[#E0A100]/30 flex justify-end">
-                <button onclick="closeSeasonArchive()" class="px-6 py-2.5 rounded-xl bg-[#E0A100] text-[#4A101A] text-xs font-bold shadow-lg hover:bg-[#F5C542] transition-all">
-                    Close Results
-                </button>
-            </div>
-        </div>
+    <div class="smsca-hero-text">
+      <span class="smsca-hero-eyebrow">SMAC High School Soccer</span>
+      <h1>Southern Maryland Soccer Coaches Association</h1>
+      <p>Girls Soccer • All-Conference Awards &amp; Historical Archives</p>
     </div>
 
-    <footer class="max-w-[1480px] mx-auto px-4 sm:px-8 mt-16 pt-8 border-t border-[#E0A100]/30 text-center sm:text-left flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-[#E0A100]/80">
-        <div>
-            <p class="font-bold text-white">Southern Maryland Soccer Coaches Association (SMSCA)</p>
-            <p class="mt-0.5">Serving Charles, Calvert, and St. Mary's County High School Athletic Programs</p>
-        </div>
-        <p>© 2026 SMSCA. All rights reserved.</p>
-    </footer>
-
-    <script>
-        // All-State Archive Data (SMAC Girls Soccer Filtered from 2013-2026 All-State Rosters)
-        const smacAllStateArchive = [
-            // 2026
-            { year: "2026", gender: "Girls", team: "1st Team", name: "Jadalyse Moore", school: "McDonough", grade: "12 (2027)", pos: "Forward" },
-            { year: "2026", gender: "Girls", team: "1st Team", name: "Piper Tarleton", school: "Leonardtown", grade: "11 (2028)", pos: "Forward" },
-            { year: "2026", gender: "Girls", team: "2nd Team", name: "Maisie Cowan", school: "Calvert", grade: "11 (2028)", pos: "Midfielder" },
-            { year: "2026", gender: "Girls", team: "2nd Team", name: "Siena Rothman", school: "McDonough", grade: "12 (2027)", pos: "Midfielder" },
-            { year: "2026", gender: "Girls", team: "Honorable Mention", name: "Marlee Gott", school: "Northern", grade: "12 (2027)", pos: "Forward" },
-            { year: "2026", gender: "Girls", team: "Honorable Mention", name: "Allie Oursler", school: "Calvert", grade: "11 (2028)", pos: "Goalkeeper" },
-
-            // 2025
-            { year: "2025", gender: "Girls", team: "1st Team", name: "Charlotte Bryan", school: "Leonardtown", grade: "12 (2026)", pos: "Midfielder" },
-            { year: "2025", gender: "Girls", team: "1st Team", name: "Siena Rothmann", school: "McDonough", grade: "11 (2027)", pos: "Midfielder" },
-            { year: "2025", gender: "Girls", team: "2nd Team", name: "Kylie Beauregard", school: "Chopticon", grade: "12 (2026)", pos: "Forward" },
-            { year: "2025", gender: "Girls", team: "2nd Team", name: "Nicole Gray", school: "Leonardtown", grade: "12 (2026)", pos: "Midfielder" },
-            { year: "2025", gender: "Girls", team: "2nd Team", name: "Lyric Matthews", school: "Calvert", grade: "10 (2028)", pos: "Forward" },
-            { year: "2025", gender: "Girls", team: "2nd Team", name: "Sophie Pierce", school: "McDonough", grade: "12 (2026)", pos: "Defender" },
-            { year: "2025", gender: "Girls", team: "Honorable Mention", name: "Talyn Catena", school: "McDonough", grade: "12 (2026)", pos: "Forward" },
-            { year: "2025", gender: "Girls", team: "Honorable Mention", name: "Leah DePaulo", school: "La Plata", grade: "12 (2026)", pos: "Defender" },
-
-            // 2024
-            { year: "2024", gender: "Girls", team: "1st Team", name: "Charlotte Bryan", school: "Leonardtown", grade: "11 (2026)", pos: "Midfielder" },
-            { year: "2024", gender: "Girls", team: "1st Team", name: "Elyssa Guy", school: "Chopticon", grade: "12 (2025)", pos: "Forward" },
-            { year: "2024", gender: "Girls", team: "2nd Team", name: "Addy Campbell", school: "Leonardtown", grade: "12 (2025)", pos: "Forward" },
-            { year: "2024", gender: "Girls", team: "2nd Team", name: "Claudia Gracia", school: "Leonardtown", grade: "12 (2025)", pos: "Defender" },
-            { year: "2024", gender: "Girls", team: "Honorable Mention", name: "Kylie Beauregard", school: "Chopticon", grade: "11 (2026)", pos: "Midfielder" },
-            { year: "2024", gender: "Girls", team: "Honorable Mention", name: "Leah DePaulo", school: "La Plata", grade: "11 (2026)", pos: "Defender" },
-
-            // 2023
-            { year: "2023", gender: "Girls", team: "1st Team", name: "Yasmeen Bouhussein", school: "Leonardtown", grade: "11 (2025)", pos: "Midfielder" },
-            { year: "2023", gender: "Girls", team: "1st Team", name: "Ridgely Houck", school: "Leonardtown", grade: "12 (2024)", pos: "Defender" },
-            { year: "2023", gender: "Girls", team: "1st Team", name: "Alyssa McLane", school: "Calvert", grade: "12 (2024)", pos: "Midfielder" },
-            { year: "2023", gender: "Girls", team: "2nd Team", name: "Abigail May", school: "Calvert", grade: "12 (2024)", pos: "Forward" },
-
-            // 2022
-            { year: "2022", gender: "Girls", team: "1st Team", name: "Sara Allwine", school: "Calvert", grade: "11", pos: "Forward" },
-            { year: "2022", gender: "Girls", team: "1st Team", name: "Megan Hinton", school: "Huntingtown", grade: "12", pos: "Midfielder" },
-            { year: "2022", gender: "Girls", team: "1st Team", name: "Aubrey Sutton", school: "Calvert", grade: "12", pos: "Defender" },
-            { year: "2022", gender: "Girls", team: "1st Team", name: "Hannah Wilt", school: "Calvert", grade: "12", pos: "Goalkeeper" },
-            { year: "2022", gender: "Girls", team: "2nd Team", name: "Ella Combs", school: "Leonardtown", grade: "12", pos: "Midfielder" },
-            { year: "2022", gender: "Girls", team: "2nd Team", name: "Alyssa McLane", school: "Calvert", grade: "11", pos: "Midfielder" },
-            { year: "2022", gender: "Girls", team: "2nd Team", name: "Taisiya Reid", school: "Patuxent", grade: "12", pos: "Forward" },
-            { year: "2022", gender: "Girls", team: "2nd Team", name: "Serenity Thomas", school: "Calvert", grade: "12", pos: "Forward" },
-            { year: "2022", gender: "Girls", team: "Honorable Mention", name: "Madisen Hinton", school: "Huntingtown", grade: "12", pos: "Midfielder" },
-            { year: "2022", gender: "Girls", team: "Honorable Mention", name: "Morgan Myers", school: "Calvert", grade: "12", pos: "Forward" },
-
-            // 2021
-            { year: "2021", gender: "Girls", team: "1st Team", name: "Bre'elle Dean", school: "Huntingtown", grade: "12", pos: "Defender" },
-            { year: "2021", gender: "Girls", team: "1st Team", name: "Isabella (Bubbles) Dever", school: "Leonardtown", grade: "12", pos: "Midfielder" },
-            { year: "2021", gender: "Girls", team: "2nd Team", name: "Gracen Houck", school: "Leonardtown", grade: "12", pos: "Defender" },
-            { year: "2021", gender: "Girls", team: "2nd Team", name: "Hannah Wilt", school: "Calvert", grade: "11", pos: "Goalkeeper" },
-            { year: "2021", gender: "Girls", team: "Honorable Mention", name: "Kylie Bradshaw", school: "McDonough", grade: "11", pos: "Midfielder" },
-            { year: "2021", gender: "Girls", team: "Honorable Mention", name: "Aubrey Sutton", school: "Calvert", grade: "11", pos: "Defender" },
-
-            // 2019
-            { year: "2019", gender: "Girls", team: "1st Team", name: "Rachel Deresky", school: "Northern", grade: "11", pos: "Forward" },
-            { year: "2019", gender: "Girls", team: "1st Team", name: "London Lewis", school: "Calvert", grade: "12", pos: "Forward" },
-            { year: "2019", gender: "Girls", team: "2nd Team", name: "Isabella Dever", school: "Leonardtown", grade: "10", pos: "Midfielder" },
-            { year: "2019", gender: "Girls", team: "Honorable Mention", name: "Taylor Tolson", school: "Northern", grade: "12", pos: "Defender" },
-
-            // 2018
-            { year: "2018", gender: "Girls", team: "1st Team", name: "Rachel Deresky", school: "Northern", grade: "10", pos: "Forward" },
-            { year: "2018", gender: "Girls", team: "2nd Team", name: "Kaitlyn Parks", school: "Northern", grade: "12", pos: "Goalkeeper" },
-            { year: "2018", gender: "Girls", team: "Honorable Mention", name: "London Lewis", school: "Calvert", grade: "11", pos: "Forward" },
-
-            // 2017
-            { year: "2017", gender: "Girls", team: "1st Team", name: "Camryn Williams", school: "Calvert", grade: "12", pos: "Midfielder" },
-            { year: "2017", gender: "Girls", team: "2nd Team", name: "Kaitlyn Parks", school: "Northern", grade: "11", pos: "Goalkeeper" },
-            { year: "2017", gender: "Girls", team: "Honorable Mention", name: "Rachel Deresky", school: "Northern", grade: "9", pos: "Forward" },
-
-            // 2016
-            { year: "2016", gender: "Girls", team: "1st Team", name: "Sydney Watson", school: "Calvert", grade: "12", pos: "Forward" },
-            { year: "2016", gender: "Girls", team: "2nd Team", name: "Kylee Wickline", school: "Leonardtown", grade: "12", pos: "Defender" },
-            { year: "2016", gender: "Girls", team: "Honorable Mention", name: "Megan Baker", school: "Leonardtown", grade: "11", pos: "Forward" },
-
-            // 2015
-            { year: "2015", gender: "Girls", team: "1st Team", name: "Sarah Osbourne", school: "Huntingtown", grade: "12", pos: "Midfielder" },
-            { year: "2015", gender: "Girls", team: "1st Team", name: "Elizabeth Wolfe", school: "Leonardtown", grade: "12", pos: "Forward" },
-            { year: "2015", gender: "Girls", team: "Honorable Mention", name: "Maggie Luke", school: "Northern", grade: "12", pos: "Defender" },
-
-            // 2014
-            { year: "2014", gender: "Girls", team: "1st Team", name: "Hailey Williams", school: "Calvert", grade: "12", pos: "Midfielder" },
-            { year: "2014", gender: "Girls", team: "2nd Team", name: "Alli Higgs", school: "Calvert", grade: "12", pos: "Midfielder" },
-            { year: "2014", gender: "Girls", team: "2nd Team", name: "Sarah Osbourne", school: "Huntingtown", grade: "11", pos: "Forward" },
-            { year: "2014", gender: "Girls", team: "Honorable Mention", name: "Elizabeth Wolfe", school: "Leonardtown", grade: "11", pos: "Forward" },
-
-            // 2013
-            { year: "2013", gender: "Girls", team: "1st Team", name: "Brooke Bailey", school: "Calvert", grade: "12", pos: "Goalkeeper" },
-            { year: "2013", gender: "Girls", team: "Honorable Mention", name: "Ashley Hudson", school: "Westlake", grade: "12", pos: "Goalkeeper" }
-        ];
-
-        // 2026 All-Conference Data (Primary View)
-        const current2026Data = {
-            firstTeam: [
-                { name: "Aubree Lankford", school: "Calvert", grade: "Fr.", pos: "Forward" },
-                { name: "Piper Tarleton", school: "Leonardtown", grade: "Jr.", pos: "Forward (Co-POY)" },
-                { name: "Jada Moore", school: "McDonough", grade: "Sr.", pos: "Forward (Co-POY)" },
-                { name: "Marlee Gott", school: "Northern", grade: "Sr.", pos: "Forward" },
-                { name: "Maisie Cowan", school: "Calvert", grade: "Jr.", pos: "Midfielder" },
-                { name: "Ashlynn Williamson", school: "Huntingtown", grade: "Fr.", pos: "Midfielder (ROY)" },
-                { name: "Georgia Olson", school: "Leonardtown", grade: "Jr.", pos: "Midfielder" },
-                { name: "Sienna Rothman", school: "McDonough", grade: "Sr.", pos: "Midfielder" },
-                { name: "Anna Simmons", school: "Calvert", grade: "So.", pos: "Defender (FB)" },
-                { name: "Brooklyn Cartier", school: "Chopticon", grade: "Fr.", pos: "Defender (FB)" },
-                { name: "Jaidyn Barnard", school: "Leonardtown", grade: "Jr.", pos: "Defender (FB)" },
-                { name: "Kaley Williams", school: "McDonough", grade: "Jr.", pos: "Defender (FB)" },
-                { name: "Allie Oursler", school: "Calvert", grade: "Jr.", pos: "Goalkeeper" },
-                { name: "Alexis Metzgar", school: "North Point", grade: "Sr.", pos: "Utility" }
-            ],
-            secondTeam: [
-                { name: "Lyric Matthews", school: "Calvert", grade: "Jr.", pos: "Forward" },
-                { name: "Camryn Landolt", school: "Huntingtown", grade: "Sr.", pos: "Forward" },
-                { name: "Ava Bernth", school: "Leonardtown", grade: "Jr.", pos: "Forward" },
-                { name: "Alexis Malone", school: "North Point", grade: "Sr.", pos: "Forward" },
-                { name: "Cheyenne Robey", school: "Chopticon", grade: "Sr.", pos: "Midfielder" },
-                { name: "Zoey Acton", school: "La Plata", grade: "Sr.", pos: "Midfielder" },
-                { name: "Rebecca Oliver", school: "Leonardtown", grade: "Fr.", pos: "Midfielder" },
-                { name: "Anna King", school: "Northern", grade: "Sr.", pos: "Midfielder" },
-                { name: "Kiley Grollman", school: "La Plata", grade: "Sr.", pos: "Defender (FB)" },
-                { name: "Reagan McDonough", school: "Leonardtown", grade: "Jr.", pos: "Defender (FB)" },
-                { name: "Caitlin Lindeman", school: "Northern", grade: "Jr.", pos: "Defender (FB)" },
-                { name: "Sky Story", school: "North Point", grade: "—", pos: "Defender (FB)" },
-                { name: "Paige Hartge-Osborn", school: "Huntingtown", grade: "Jr.", pos: "Goalkeeper" },
-                { name: "Payton Jaeger", school: "Patuxent", grade: "So.", pos: "Utility" }
-            ],
-            honorableMention: [
-                { school: "Calvert", players: ["Gwen Eggleton", "Addie Valdisera"] },
-                { school: "Chopticon", players: ["Charlotte DePompa", "Makayla Hancock"] },
-                { school: "Great Mills", players: ["Faith Knight", "Mahek Panwala"] },
-                { school: "Huntingtown", players: ["Juliet Mazzella", "Trisha Stokely"] },
-                { school: "La Plata", players: ["Carly Birmingham"] },
-                { school: "Lackey", players: ["Nayeli Lopez", "Sydney Carter"] },
-                { school: "Leonardtown", players: ["Brooklyn Gray", "Caroline Nichols"] },
-                { school: "McDonough", players: ["Chloe Casey"] },
-                { school: "Northern", players: ["Genevieve O'Donnell", "Ava Wilbur"] },
-                { school: "Westlake", players: ["Jayla Watkins-Gettys", "Jamiah Smith"] }
-            ]
-        };
-
-        // Detailed Season Archives for Past Years (2025, 2024, 2023)
-        const seasonArchives = {
-            "2025": {
-                title: "2025 SMSCA All-Conference Girls Soccer Results",
-                majorAwards: [
-                    { title: "Player of the Year (POY)", recipient: "Charlotte Bryan", school: "Leonardtown (Gr. 12)" },
-                    { title: "Rookie of the Year (ROY)", recipient: "Anna Simmons", school: "Calvert (Gr. 9)" },
-                    { title: "Coach of the Year (COY)", recipient: "Julia Lesko", school: "McDonough" }
-                ],
-                firstTeam: [
-                    { name: "Kylie Beauregard", school: "Chopticon", grade: "12", pos: "Forward" },
-                    { name: "Grace Dinnea", school: "La Plata", grade: "12", pos: "Goalkeeper" },
-                    { name: "Lyric Matthews", school: "Calvert", grade: "10", pos: "Forward" },
-                    { name: "Elizabeth Moritz", school: "Leonardtown", grade: "11", pos: "Forward" },
-                    { name: "Alaina Burks", school: "Leonardtown", grade: "12", pos: "Forward" },
-                    { name: "Addie Valdisera", school: "Calvert", grade: "9", pos: "Utility" },
-                    { name: "Isabella Esposito", school: "Northern", grade: "—", pos: "Midfield" },
-                    { name: "Siena Rothmann", school: "McDonough", grade: "—", pos: "Midfield" },
-                    { name: "Maisie Cowan", school: "Calvert", grade: "10", pos: "Midfield" },
-                    { name: "Charlotte Bryan", school: "Leonardtown", grade: "12", pos: "Midfield (POY)" },
-                    { name: "Sophia Pierce", school: "McDonough", grade: "—", pos: "Fullback" },
-                    { name: "April Anderson", school: "Calvert", grade: "12", pos: "Fullback" },
-                    { name: "Leah Depaulo", school: "La Plata", grade: "—", pos: "Fullback" },
-                    { name: "Caroline Nichols", school: "Leonardtown", grade: "11", pos: "Fullback" }
-                ],
-                secondTeam: [
-                    { name: "Dylan Cauthen-Gyimah", school: "North Point", grade: "—", pos: "Goalkeeper" },
-                    { name: "Talyn Catena", school: "McDonough", grade: "—", pos: "Forward" },
-                    { name: "Marlee Gott", school: "Northern", grade: "—", pos: "Forward" },
-                    { name: "Megan Holcomb", school: "La Plata", grade: "—", pos: "Forward" },
-                    { name: "Alexis Malone", school: "North Point", grade: "—", pos: "Forward" },
-                    { name: "Ava Scott", school: "Chopticon", grade: "12", pos: "Utility" },
-                    { name: "Alexis Metzger", school: "North Point", grade: "—", pos: "Utility" },
-                    { name: "Kailyn Beall", school: "Chopticon", grade: "12", pos: "Midfield" },
-                    { name: "Mekenzie Ganley", school: "Chopticon", grade: "11", pos: "Midfield" },
-                    { name: "Emma Johnson", school: "North Point", grade: "—", pos: "Midfield" },
-                    { name: "Nicole Gray", school: "Leonardtown", grade: "12", pos: "Midfield" },
-                    { name: "Neala Rooney", school: "La Plata", grade: "—", pos: "Midfield" },
-                    { name: "Avery Mohr", school: "Northern", grade: "—", pos: "Fullback" },
-                    { name: "Anna Simmons", school: "Calvert", grade: "9", pos: "Fullback (ROY)" },
-                    { name: "Emma Tackish", school: "Chopticon", grade: "12", pos: "Fullback" },
-                    { name: "Dara Richardson", school: "Huntingtown", grade: "—", pos: "Fullback" }
-                ],
-                honorableMention: [
-                    { school: "Calvert", players: ["Brooke Kidwell", "Gwen Eggleton"] },
-                    { school: "Chopticon", players: ["Kara Hoffert", "Cheyenne Robey"] },
-                    { school: "Great Mills", players: ["Mehek Panwala", "Faith Knight"] },
-                    { school: "Huntingtown", players: ["Paige Hartge-Osborn", "Grace King"] },
-                    { school: "La Plata", players: ["Makayla Mellon"] },
-                    { school: "Lackey", players: ["Lila Yake", "Sydney Carter"] },
-                    { school: "Leonardtown", players: ["Brooklyn Gray", "Reagan McDonough"] },
-                    { school: "McDonough", players: ["Bella Rothmann", "Chloe Casey"] },
-                    { school: "Northern", players: ["Caitlin Lindeman", "Genevieve O'Donnell"] }
-                ]
-            },
-            "2024": {
-                title: "2024 SMSCA All-Conference Girls Soccer Results",
-                majorAwards: [
-                    { title: "Co-Player of the Year (POY)", recipient: "Elyssa (Lou) Guy & Charlotte Bryan", school: "Chopticon / Leonardtown" },
-                    { title: "Rookie of the Year (ROY)", recipient: "Piper Tarleton", school: "Leonardtown (Gr. 9)" },
-                    { title: "Coach of the Year (COY)", recipient: "Bill Summers", school: "Chopticon" }
-                ],
-                firstTeam: [
-                    { name: "Elyssa (Lou) Guy", school: "Chopticon", grade: "12", pos: "Forward (POY)", team: "1" },
-                    { name: "Shealyn Oakes", school: "North Point", grade: "12", pos: "Goalkeeper", team: "1" },
-                    { name: "Addy Campbell", school: "Leonardtown", grade: "12", pos: "Forward", team: "1" },
-                    { name: "Piper Tarleton", school: "Leonardtown", grade: "9", pos: "Forward (ROY)", team: "1" },
-                    { name: "Leah Depaulo", school: "La Plata", grade: "11", pos: "Fullback", team: "1" },
-                    { name: "Abbey Robrecht", school: "Leonardtown", grade: "12", pos: "Fullback", team: "1" },
-                    { name: "Allyn Harris", school: "McDonough", grade: "12", pos: "Fullback", team: "1" },
-                    { name: "Cecelia Miller", school: "Northern", grade: "12", pos: "Fullback", team: "1" },
-                    { name: "Kylie Beauregard", school: "Chopticon", grade: "11", pos: "Midfield", team: "1" },
-                    { name: "Charlotte Bryan", school: "Leonardtown", grade: "11", pos: "Midfield (POY)", team: "1" },
-                    { name: "Siena Rothmann", school: "McDonough", grade: "10", pos: "Midfield", team: "1" },
-                    { name: "Ella Meccia", school: "Northern", grade: "12", pos: "Midfield", team: "1" }
-                ],
-                secondTeam: [
-                    { name: "Grace Dinnea", school: "La Plata", grade: "11", pos: "Goalkeeper", team: "2" },
-                    { name: "Laina Elliott", school: "Patuxent", grade: "12", pos: "Utility", team: "2" },
-                    { name: "Mollie Chiarizia", school: "Calvert", grade: "12", pos: "Utility", team: "2" },
-                    { name: "Abril Esparza", school: "Great Mills", grade: "11", pos: "Forward", team: "2" },
-                    { name: "Lyric Matthews", school: "Calvert", grade: "9", pos: "Forward", team: "2" },
-                    { name: "Talyn Catena", school: "McDonough", grade: "11", pos: "Forward", team: "2" },
-                    { name: "Taylor Pearson", school: "Chopticon", grade: "12", pos: "Fullback", team: "2" },
-                    { name: "Claudia Gracia", school: "Leonardtown", grade: "12", pos: "Fullback", team: "2" },
-                    { name: "Allie Robrecht", school: "Leonardtown", grade: "12", pos: "Fullback", team: "2" },
-                    { name: "Dylan Cauthen-Gyimah", school: "North Point", grade: "11", pos: "Fullback", team: "2" },
-                    { name: "Neala Rooney", school: "La Plata", grade: "11", pos: "Midfield", team: "2" },
-                    { name: "Sammie Kindall", school: "Lackey", grade: "12", pos: "Midfield", team: "2" },
-                    { name: "Yasmeen Bouhussein", school: "Leonardtown", grade: "11", pos: "Midfield", team: "2" },
-                    { name: "Alexis Metzgar", school: "North Point", grade: "10", pos: "Midfield", team: "2" }
-                ],
-                honorableMention: [
-                    { school: "Calvert", players: ["Abigail Epidendio", "Gwen Eggleton"] },
-                    { school: "Chopticon", players: ["Marie Cable", "Emma Tackish"] },
-                    { school: "Great Mills", players: ["Madison Mckinniss", "Michaela Bell"] },
-                    { school: "Huntingtown", players: ["Dara Richardson", "Julz Williams"] },
-                    { school: "La Plata", players: ["Kaitlyn Willet"] },
-                    { school: "Lackey", players: ["Molly Milstead", "Taylor Savoy"] },
-                    { school: "Leonardtown", players: ["Nicole Gray", "Audrey Swift"] },
-                    { school: "McDonough", players: ["Sophia Pierce", "Isabelle Gray"] },
-                    { school: "Patuxent", players: ["Ava Hancock", "Genna Elliott"] },
-                    { school: "St. Charles", players: ["Mila Mitchell"] }
-                ]
-            },
-            "2023": {
-                title: "2023 SMSCA All-Conference Girls Soccer Results",
-                majorAwards: [
-                    { title: "Player of the Year (POY)", recipient: "Ridgely Houck", school: "Leonardtown" },
-                    { title: "Coach of the Year (COY)", recipient: "Jen Henderson", school: "Leonardtown" }
-                ],
-                firstTeam: [
-                    { name: "Abigail May", school: "Calvert", grade: "—", pos: "Forward", team: "1" },
-                    { name: "Charlotte Bryan", school: "Leonardtown", grade: "—", pos: "Midfielder", team: "1" },
-                    { name: "Ridgely Houck", school: "Leonardtown", grade: "—", pos: "Fullback (POY)", team: "1" },
-                    { name: "Shaelyn Oakes", school: "North Point", grade: "—", pos: "Goalkeeper", team: "1" },
-                    { name: "Laina Elliott", school: "Patuxent", grade: "—", pos: "Utility", team: "1" },
-                    { name: "Adriana Rojas", school: "Leonardtown", grade: "—", pos: "Forward", team: "1" },
-                    { name: "Alyssa Mclane", school: "Calvert", grade: "—", pos: "Forward", team: "1" },
-                    { name: "Journey Hawkins", school: "North Point", grade: "—", pos: "Forward", team: "1" },
-                    { name: "Faith Mulvey", school: "Patuxent", grade: "—", pos: "Midfielder", team: "1" },
-                    { name: "Karley Darago", school: "North Point", grade: "—", pos: "Midfielder", team: "1" },
-                    { name: "Kodi Long", school: "Great Mills", grade: "—", pos: "Midfielder", team: "1" },
-                    { name: "Addy Campbell", school: "Leonardtown", grade: "—", pos: "Forward", team: "1" },
-                    { name: "Yassmein Bouhussein", school: "Leonardtown", grade: "—", pos: "Midfielder", team: "1" },
-                    { name: "Emma Jenkins", school: "Calvert", grade: "—", pos: "Fullback", team: "1" }
-                ],
-                secondTeam: [
-                    { name: "Sara Allwine", school: "Calvert", grade: "—", pos: "Forward", team: "2" },
-                    { name: "Jadalyse Moore", school: "McDonough", grade: "—", pos: "Forward", team: "2" },
-                    { name: "Jordan Estrella", school: "Patuxent", grade: "—", pos: "Midfielder", team: "2" },
-                    { name: "Katie Thompson", school: "Leonardtown", grade: "—", pos: "Midfielder", team: "2" },
-                    { name: "Julia Merranko", school: "Calvert", grade: "—", pos: "Fullback", team: "2" },
-                    { name: "Aiyona Williams", school: "North Point", grade: "—", pos: "Goalkeeper", team: "2" },
-                    { name: "Sammie Kindall", school: "Lackey", grade: "—", pos: "Utility", team: "2" },
-                    { name: "Abbey Robrecht", school: "Leonardtown", grade: "—", pos: "Fullback", team: "2" },
-                    { name: "Kailyn Beall", school: "Chopticon", grade: "—", pos: "Midfielder", team: "2" },
-                    { name: "Elyssa Guy", school: "Chopticon", grade: "—", pos: "Forward", team: "2" },
-                    { name: "Annabelle Hall", school: "La Plata", grade: "—", pos: "Defender", team: "2" },
-                    { name: "Lauren Kelly", school: "La Plata", grade: "—", pos: "Defender", team: "2" },
-                    { name: "Siena Rothmann", school: "McDonough", grade: "—", pos: "Midfielder", team: "2" },
-                    { name: "Morgan Kirk", school: "Lackey", grade: "—", pos: "Utility", team: "2" }
-                ],
-                honorableMention: [
-                    { school: "Calvert", players: ["Payton Stevens", "Alex Baker"] },
-                    { school: "Chopticon", players: ["Ava Scott", "Faith Wright"] },
-                    { school: "Great Mills", players: ["Dylan Huntt", "Kaia Ganzell"] },
-                    { school: "Huntingtown", players: ["Samantha Yuen", "Kelsey Lawrence"] },
-                    { school: "La Plata", players: ["Grace Dinnea", "Savonna Smyser"] },
-                    { school: "Lackey", players: ["Julianna Conte", "Sydney Carter"] },
-                    { school: "Leonardtown", players: ["Allie Robrecht", "Claudia Gracia"] },
-                    { school: "McDonough", players: ["Sophia Pierce", "Presley Shaffier"] },
-                    { school: "Northern", players: ["Morgan Ruhl", "Maddie Matthews"] },
-                    { school: "North Point", players: ["Lexi Metzgar"] },
-                    { school: "Patuxent", players: ["Jada Henson", "Amber Jones"] },
-                    { school: "St. Charles", players: ["Peyton Carter"] },
-                    { school: "Thomas Stone", players: ["Spirit Benjamin"] }
-                ]
-            },
-            "2022": {
-                title: "2022 SMSCA All-Conference Girls Soccer Results",
-                majorAwards: [
-                    { title: "Player of the Year (POY)", recipient: "Hannah Wilt", school: "Calvert" },
-                    { title: "Coach of the Year (COY)", recipient: "John Baker", school: "Calvert" }
-                ],
-                firstTeam: [
-                    { name: "Sara Allwine", school: "Calvert", grade: "—", pos: "Forward" },
-                    { name: "Serenity Thomas", school: "Calvert", grade: "—", pos: "Forward" },
-                    { name: "Megan Hinton", school: "Huntingtown", grade: "—", pos: "Forward" },
-                    { name: "Taisiya Reid", school: "Patuxent", grade: "—", pos: "Forward" },
-                    { name: "Alyssa Mclane", school: "Calvert", grade: "—", pos: "Midfield" },
-                    { name: "Ella Combs", school: "Leonardtown", grade: "—", pos: "Midfield" },
-                    { name: "Kylie Bradshaw", school: "McDonough", grade: "—", pos: "Midfield" },
-                    { name: "Samantha Vance", school: "Thomas Stone", grade: "—", pos: "Midfield" },
-                    { name: "Aubrey Sutton", school: "Calvert", grade: "—", pos: "Fullback" },
-                    { name: "Ridgely Houch", school: "Leonardtown", grade: "—", pos: "Fullback" },
-                    { name: "Jaedan Anderson", school: "North Point", grade: "—", pos: "Fullback" },
-                    { name: "Sophia Estrella", school: "Patuxent", grade: "—", pos: "Fullback" },
-                    { name: "Hannah Wilt", school: "Calvert", grade: "—", pos: "Goalkeeper (POY)" }
-                ],
-                secondTeam: [
-                    { name: "Elyssa Guy", school: "Chopticon", grade: "—", pos: "Forward" },
-                    { name: "Samantha Yuen", school: "Huntingtown", grade: "—", pos: "Forward" },
-                    { name: "Hollis Lyon", school: "McDonough", grade: "—", pos: "Forward" },
-                    { name: "Giselle Rodriguez", school: "North Point", grade: "—", pos: "Forward" },
-                    { name: "Evann Yake", school: "Lackey", grade: "—", pos: "Midfield" },
-                    { name: "Savonna Smyser", school: "La Plata", grade: "—", pos: "Midfield" },
-                    { name: "Lucia Owens", school: "Calvert", grade: "—", pos: "Midfield" },
-                    { name: "Laina Elliot", school: "Patuxent", grade: "—", pos: "Midfield" },
-                    { name: "Anna Summers", school: "Chopticon", grade: "—", pos: "Fullback" },
-                    { name: "Shanya Savoy", school: "Lackey", grade: "—", pos: "Fullback" },
-                    { name: "Nevaeh Evans", school: "McDonough", grade: "—", pos: "Fullback" },
-                    { name: "Ally Stansbury", school: "Northern", grade: "—", pos: "Fullback" },
-                    { name: "Katie Thomson", school: "Leonardtown", grade: "—", pos: "Goalkeeper" }
-                ],
-                honorableMention: []
-            },
-            "2021": {
-                title: "2021 SMSCA All-Conference Girls Soccer Results",
-                majorAwards: [
-                    { title: "Player of the Year (POY)", recipient: "Bubbles Dever", school: "Leonardtown" },
-                    { title: "Coach of the Year (COY)", recipient: "Jen Henderson", school: "Leonardtown" }
-                ],
-                firstTeam: [
-                    { name: "Abigail May", school: "Calvert", grade: "—", pos: "Forward" },
-                    { name: "Samantha Yuen", school: "Huntingtown", grade: "—", pos: "Forward" },
-                    { name: "Adriana Rojas", school: "Leonardtown", grade: "—", pos: "Forward" },
-                    { name: "Taisya Reid", school: "Patuxent", grade: "—", pos: "Forward" },
-                    { name: "Bubbles Dever", school: "Leonardtown", grade: "—", pos: "Midfield (POY)" },
-                    { name: "Alyssa McLane", school: "Calvert", grade: "—", pos: "Midfield" },
-                    { name: "Megan Hinton", school: "Huntingtown", grade: "—", pos: "Midfield" },
-                    { name: "Kylie Bradshaw", school: "McDonough", grade: "—", pos: "Midfield" },
-                    { name: "Bre'Elle Dean", school: "Huntingtown", grade: "—", pos: "Fullback" },
-                    { name: "Gracen Houck", school: "Leonardtown", grade: "—", pos: "Fullback" },
-                    { name: "Jaeden Anderson", school: "North Point", grade: "—", pos: "Fullback" },
-                    { name: "Aubrey Sutton", school: "Calvert", grade: "—", pos: "Fullback" },
-                    { name: "Hannah Wilt", school: "Calvert", grade: "—", pos: "Goalkeeper" },
-                    { name: "Abigail Kraft", school: "La Plata", grade: "—", pos: "Utility" }
-                ],
-                secondTeam: [
-                    { name: "Cali Barber", school: "Chopticon", grade: "—", pos: "Forward" },
-                    { name: "Addison Campbell", school: "Leonardtown", grade: "—", pos: "Forward" },
-                    { name: "Naveah Evans", school: "McDonough", grade: "—", pos: "Forward" },
-                    { name: "Naveah Mordecai", school: "North Point", grade: "—", pos: "Forward" },
-                    { name: "Nicole Bissett", school: "Northern", grade: "—", pos: "Midfield" },
-                    { name: "Elie Stokes", school: "North Point", grade: "—", pos: "Midfield" },
-                    { name: "Jayden Rittle", school: "Leonardtown", grade: "—", pos: "Midfield" },
-                    { name: "Molly Mudd", school: "La Plata", grade: "—", pos: "Midfield" },
-                    { name: "Savanna Crooks", school: "La Plata", grade: "—", pos: "Fullback" },
-                    { name: "Emma Jenkins", school: "Calvert", grade: "—", pos: "Fullback" },
-                    { name: "Kodi Long", school: "Great Mills", grade: "—", pos: "Fullback" },
-                    { name: "Kaylen Goddard", school: "Chopticon", grade: "—", pos: "Fullback" },
-                    { name: "Presley Shaffier", school: "McDonough", grade: "—", pos: "Goalkeeper" },
-                    { name: "Morgan Myers", school: "Calvert", grade: "—", pos: "Utility" }
-                ],
-                honorableMention: [
-                    { school: "Chopticon", players: ["Merrin Scott (Gr. 11, MD)", "Ilse Willett (Gr. 12, MD)"] },
-                    { school: "Huntingtown", players: ["Annabell Norwood (Gr. 12, FWD)", "Madison Hinton (Gr. 11, MD)"] },
-                    { school: "La Plata", players: ["Lauren Kelly (Gr. 10, FW)", "Ava Weibrecht (Gr. 9, GK)"] },
-                    { school: "Lackey", players: ["Rykah Dowling (Gr. 12, GK)", "Brooke Portzen (Gr. 12, UT)"] },
-                    { school: "Leonardtown", players: ["Ella Combs (MD)", "Josie Bahr (FB)"] },
-                    { school: "McDonough", players: ["Emmie Farren (Gr. 11, MD)", "Ava Lyddane (Gr. 12, FB)"] }
-                ]
-            },
-            "2019": {
-                title: "2019 SMAC Coaches Association Girls Soccer All-Conference Team",
-                majorAwards: [],
-                firstTeam: [
-                    { name: "London Lewis", school: "Calvert", grade: "—", pos: "Forward" },
-                    { name: "Audrey Flanagan", school: "Huntingtown", grade: "—", pos: "Forward" },
-                    { name: "Kristen Ging", school: "La Plata", grade: "—", pos: "Forward" },
-                    { name: "Rachel Deresky", school: "Northern", grade: "—", pos: "Forward" },
-                    { name: "Flor Katz-Starr", school: "Calvert", grade: "—", pos: "Midfield" },
-                    { name: "Shawna Ganley", school: "Huntingtown", grade: "—", pos: "Midfield" },
-                    { name: "Isabella (Bubbles) Dever", school: "Leonardtown", grade: "—", pos: "Midfield" },
-                    { name: "Jordan Felton", school: "North Point", grade: "—", pos: "Midfield" },
-                    { name: "Alex Baker", school: "Calvert", grade: "—", pos: "Fullback" },
-                    { name: "Caroline Edelen", school: "La Plata", grade: "—", pos: "Fullback" },
-                    { name: "Gracen Houck", school: "Leonardtown", grade: "—", pos: "Fullback" },
-                    { name: "Taylor Tolson", school: "Northern", grade: "—", pos: "Fullback" },
-                    { name: "Marisa Gibbs", school: "McDonough", grade: "—", pos: "Goalkeeper" },
-                    { name: "Abby Joseph", school: "Great Mills", grade: "—", pos: "Utility" }
-                ],
-                secondTeam: [
-                    { name: "Kennedy Fowler", school: "Chopticon", grade: "—", pos: "Forward" },
-                    { name: "Claire Broadhead", school: "Leonardtown", grade: "—", pos: "Forward" },
-                    { name: "Julianna Schilling", school: "Leonardtown", grade: "—", pos: "Forward" },
-                    { name: "Madi Neall", school: "Northern", grade: "—", pos: "Forward" },
-                    { name: "Claire Williams", school: "Calvert", grade: "—", pos: "Midfield" },
-                    { name: "Julia Yuhase", school: "Huntingtown", grade: "—", pos: "Midfield" },
-                    { name: "Alyssa Russell", school: "Leonardtown", grade: "—", pos: "Midfield" },
-                    { name: "Kathryn Lawless", school: "Northern", grade: "—", pos: "Midfield" },
-                    { name: "Kaylen Goddard", school: "Chopticon", grade: "—", pos: "Fullback" },
-                    { name: "Ashley Bosman", school: "Huntingtown", grade: "—", pos: "Fullback" },
-                    { name: "Kaitlyn Duswalt", school: "Leonardtown", grade: "—", pos: "Fullback" },
-                    { name: "Madelyn Greene", school: "Northern", grade: "—", pos: "Fullback" },
-                    { name: "Hannah Bello", school: "Leonardtown", grade: "—", pos: "Goalkeeper" },
-                    { name: "Kari Minnich", school: "Leonardtown", grade: "—", pos: "Utility" }
-                ],
-                honorableMention: [
-                    { school: "Calvert", players: ["Mac Alonso (#2, FB/MD)", "Bridget Harris (#5, FB/MD)"] },
-                    { school: "Chopticon", players: ["Helena Lehr (#1, FW)", "Taylor Smith (#9, MD)"] },
-                    { school: "Great Mills", players: ["Margaret Aaron (#4, FB)", "Lidia Chica (#14, MD)"] },
-                    { school: "Huntingtown", players: ["Bree'Elle Dean (#21, FW)", "Logan Godfreid (#14, FB)"] },
-                    { school: "La Plata", players: ["Ally Parr (#1, MD)", "Mackenzie Miller (#10, GK)"] },
-                    { school: "Leonardtown", players: ["Katie Hayes (#10, D)", "Emily Snyder (#4, D)"] },
-                    { school: "McDonough", players: ["Kaidence Anderson (#1, F)", "Rachel Brasch (#3, D)"] },
-                    { school: "St. Charles", players: ["Aniya Brooks", "Arica Jones"] },
-                    { school: "Westlake", players: ["Leah Johnson (#14)", "Morgan Tompkins (#8)"] }
-                ]
-            }
-        };
-
-        // Render SMAC All-State Archive
-        function renderAllState() {
-            const container = document.getElementById('allStateContainer');
-            if (!container) return;
-
-            const yearFilter = document.getElementById('allStateYearFilter').value;
-            const schoolFilter = document.getElementById('allStateSchoolFilter').value;
-
-            const filtered = smacAllStateArchive.filter(item => {
-                const matchYear = yearFilter === 'ALL' || item.year === yearFilter;
-                const matchSchool = schoolFilter === 'ALL' || item.school === schoolFilter;
-                return item.gender === 'Girls' && matchYear && matchSchool;
-            });
-
-            if (filtered.length === 0) {
-                container.innerHTML = `
-                    <div class="text-center py-8 text-[#E0A100]/80 text-sm font-semibold">
-                        No All-State selections found matching the selected filters.
-                    </div>
-                `;
-                return;
-            }
-
-            // Group by Year descending
-            const years = [...new Set(filtered.map(item => item.year))].sort((a, b) => b - a);
-
-            container.innerHTML = years.map(yr => {
-                const yearItems = filtered.filter(i => i.year === yr);
-                return `
-                    <div class="space-y-3">
-                        <div class="flex items-center justify-between border-b border-[#E0A100]/25 pb-2">
-                            <h3 class="text-base font-black text-[#E0A100] tracking-wider uppercase flex items-center gap-2">
-                                <span>🏆 ${yr} Maryland All-State — SMAC Honorees</span>
-                            </h3>
-                            <span class="text-xs font-bold text-cream/70">${yearItems.length} Selection${yearItems.length > 1 ? 's' : ''}</span>
-                        </div>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                            ${yearItems.map(p => {
-                                const teamBadgeColor = p.team === '1st Team'
-                                    ? 'bg-[#E0A100] text-[#4A101A]'
-                                    : p.team === '2nd Team'
-                                        ? 'bg-maroon-dark text-[#E0A100] border border-[#E0A100]/50'
-                                        : 'bg-maroon-dark/60 text-cream/80 border border-[#E0A100]/25';
-                                const genderTag = p.gender === 'Girls' ? 'Girls' : 'Boys';
-
-                                return `
-                                    <div class="bg-maroon-card/80 p-4 rounded-xl border border-[#E0A100]/25 flex flex-col justify-between gap-3 shadow-md hover:border-[#E0A100]/60 transition-all">
-                                        <div class="flex items-start justify-between gap-2">
-                                            <div>
-                                                <h4 class="text-sm font-extrabold text-white">${p.name}</h4>
-                                                <p class="text-xs text-[#E0A100] font-semibold mt-0.5">${p.school} • Gr. ${p.grade}</p>
-                                            </div>
-                                            <span class="text-[10px] font-black uppercase px-2.5 py-1 rounded-full whitespace-nowrap ${teamBadgeColor}">
-                                                ${p.team}
-                                            </span>
-                                        </div>
-                                        <div class="flex items-center justify-between pt-2 border-t border-[#E0A100]/15 text-[11px]">
-                                            <span class="text-cream/80 font-medium">${p.pos}</span>
-                                            <span class="text-[#E0A100]/90 font-bold uppercase tracking-wider">${genderTag}</span>
-                                        </div>
-                                    </div>
-                                `;
-                            }).join('')}
-                        </div>
-                    </div>
-                `;
-            }).join('');
-        }
-
-        // Render Main 2026 Section
-        function renderMain2026() {
-            const data = current2026Data;
-            
-            // 1st Team
-            document.getElementById('mainFirstTeamGrid').innerHTML = data.firstTeam.map(p => `
-                <div class="bg-maroon-card/70 p-4 rounded-xl border border-[#E0A100]/20 flex items-center justify-between shadow-md">
-                    <div>
-                        <h5 class="text-sm font-bold text-white">${p.name}</h5>
-                        <span class="text-xs text-[#E0A100]">${p.school} ${p.grade !== '—' ? '(' + p.grade + ')' : ''}</span>
-                    </div>
-                    <span class="text-[10px] bg-maroon-dark text-[#E0A100] px-2.5 py-1 rounded-full font-bold border border-[#E0A100]/30">${p.pos}</span>
-                </div>
-            `).join('');
-
-            // 2nd Team
-            document.getElementById('mainSecondTeamGrid').innerHTML = data.secondTeam.map(p => `
-                <div class="bg-maroon-card/70 p-4 rounded-xl border border-[#E0A100]/20 flex items-center justify-between shadow-md">
-                    <div>
-                        <h5 class="text-sm font-bold text-white">${p.name}</h5>
-                        <span class="text-xs text-[#E0A100]">${p.school} ${p.grade !== '—' ? '(' + p.grade + ')' : ''}</span>
-                    </div>
-                    <span class="text-[10px] bg-maroon-dark text-[#E0A100] px-2.5 py-1 rounded-full font-bold border border-[#E0A100]/30">${p.pos}</span>
-                </div>
-            `).join('');
-
-            // Honorable Mention
-            document.getElementById('mainHonorableMentionGrid').innerHTML = data.honorableMention.map(hm => `
-                <div class="bg-maroon-card/70 p-4 rounded-xl border border-[#E0A100]/20 flex flex-col justify-between shadow-md">
-                    <h5 class="text-xs font-bold text-[#E0A100] uppercase mb-1">${hm.school}</h5>
-                    <p class="text-sm font-medium text-white">${hm.players.join(', ')}</p>
-                </div>
-            `).join('');
-        }
-
-        // Open Season Archive Modal for 2025, 2024, 2023, 2022, 2021 & 2019
-        function openSeasonArchive(year) {
-            const data = seasonArchives[year];
-            if (!data) return;
-
-            document.getElementById('modalTitle').innerText = data.title;
-            
-            let html = `
-                ${data.majorAwards && data.majorAwards.length > 0 ? `
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        ${data.majorAwards.map(award => `
-                            <div class="bg-maroon-card p-4 rounded-xl border border-[#E0A100]/30 shadow-md">
-                                <span class="text-[10px] font-bold text-[#E0A100] uppercase">${award.title}</span>
-                                <h5 class="text-base font-black text-white mt-0.5">${award.recipient}</h5>
-                                <span class="text-xs text-cream/80">${award.school}</span>
-                            </div>
-                        `).join('')}
-                    </div>
-                ` : ''}
-
-                <div class="space-y-3">
-                    <h4 class="text-xs font-black uppercase text-[#E0A100] tracking-wider">⭐ First Team All-Conference</h4>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                        ${data.firstTeam.map(player => `
-                            <div class="bg-maroon-card/60 p-3.5 rounded-xl border border-[#E0A100]/20 flex items-center justify-between">
-                                <div>
-                                    <h5 class="text-sm font-bold text-white">${player.name}</h5>
-                                    <span class="text-xs text-[#E0A100]">${player.school} ${player.grade !== '—' ? '(Gr. ' + player.grade + ')' : ''}</span>
-                                </div>
-                                <span class="text-[10px] bg-maroon-dark text-[#E0A100] px-2.5 py-1 rounded-full font-bold border border-[#E0A100]/30">${player.pos}</span>
-                            </div>
-                        `).join('')}
-                    </div>
-                </div>
-
-                <div class="space-y-3">
-                    <h4 class="text-xs font-black uppercase text-[#E0A100] tracking-wider">⚡ Second Team All-Conference</h4>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                        ${data.secondTeam.map(player => `
-                            <div class="bg-maroon-card/60 p-3.5 rounded-xl border border-[#E0A100]/20 flex items-center justify-between">
-                                <div>
-                                    <h5 class="text-sm font-bold text-white">${player.name}</h5>
-                                    <span class="text-xs text-[#E0A100]">${player.school} ${player.grade !== '—' ? '(Gr. ' + player.grade + ')' : ''}</span>
-                                </div>
-                                <span class="text-[10px] bg-maroon-dark text-[#E0A100] px-2.5 py-1 rounded-full font-bold border border-[#E0A100]/30">${player.pos}</span>
-                            </div>
-                        `).join('')}
-                    </div>
-                </div>
-
-                ${data.honorableMention && data.honorableMention.length > 0 ? `
-                    <div class="space-y-3">
-                        <h4 class="text-xs font-black uppercase text-[#E0A100] tracking-wider">🏅 Honorable Mention Selections</h4>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                            ${data.honorableMention.map(hm => `
-                                <div class="bg-maroon-card/60 p-3.5 rounded-xl border border-[#E0A100]/20 flex flex-col justify-between">
-                                    <h5 class="text-xs font-bold text-[#E0A100] uppercase mb-1">${hm.school}</h5>
-                                    <p class="text-sm font-medium text-white">${hm.players.join(', ')}</p>
-                                </div>
-                            `).join('')}
-                        </div>
-                    </div>
-                ` : ''}
-            `;
-
-            document.getElementById('modalBodyContent').innerHTML = html;
-            const modal = document.getElementById('archiveModal');
-            if (modal) {
-                modal.classList.remove('hidden');
-                modal.classList.add('flex');
-            }
-            if (typeof lucide !== 'undefined' && lucide.createIcons) {
-                lucide.createIcons();
-            }
-        }
-
-        // Close Season Archive Modal
-        function closeSeasonArchive() {
-            const modal = document.getElementById('archiveModal');
-            if (modal) {
-                modal.classList.add('hidden');
-                modal.classList.remove('flex');
-            }
-        }
-
-        // Smooth Scroll Helper & Nav State Update
-        function scrollToSection(id) {
-            const el = document.getElementById(id);
-            if (el) {
-                el.scrollIntoView({ behavior: 'smooth' });
-            }
-
-            document.querySelectorAll('.nav-btn').forEach(btn => {
-                btn.className = 'nav-btn px-4 py-2.5 rounded-lg text-xs font-bold text-[#E0A100] hover:text-white transition-all flex items-center justify-center gap-2 whitespace-nowrap flex-1';
-            });
-            const activeNav = document.getElementById(`nav-${id}`);
-            if (activeNav) {
-                activeNav.className = 'nav-btn px-4 py-2.5 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-2 whitespace-nowrap bg-[#E0A100] text-[#4A101A] shadow-md flex-1';
-            }
-        }
-
-        // Initialize Page
-        document.addEventListener('DOMContentLoaded', () => {
-            renderMain2026();
-            renderAllState();
-            if (typeof lucide !== 'undefined' && lucide.createIcons) {
-                lucide.createIcons();
-            }
-        });
-    </script>
-</body>
-</html>
+  </div>
+</header>

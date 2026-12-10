@@ -137,3 +137,759 @@
 
   </div>
 </header>
+<!-- FC Charles 1658 Scholarship & 1658 Fund Section - OttoSport Raw Code with Instant Filter Tabs, Story Popups & Photos -->
+<style>
+  .fcc-scholarship-wrap {
+    font-family: Arial, Helvetica, sans-serif;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px;
+    color: #222222;
+    line-height: 1.55;
+  }
+  .fcc-section-banner {
+    background: #111111;
+    color: #ffffff;
+    border-left: 6px solid #e31b23;
+    padding: 22px 28px;
+    border-radius: 6px;
+    margin-bottom: 24px;
+  }
+  .fcc-section-banner p {
+    margin: 0;
+    color: #ffffff;
+    font-size: 1.18em;
+    line-height: 1.5;
+  }
+  .fcc-donate-box {
+    background: #111111;
+    border-left: 6px solid #e31b23;
+    border-radius: 6px;
+    padding: 22px 26px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    color: #ffffff;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+  .fcc-donate-copy {
+    flex: 1 1 320px;
+  }
+  .fcc-donate-copy h3 {
+    margin: 0 0 6px 0;
+    font-size: 1.25em;
+    color: #ffffff;
+  }
+  .fcc-donate-copy p {
+    margin: 0;
+    font-size: 0.96em;
+    color: #dddddd;
+    line-height: 1.45;
+  }
+  .fcc-paypal-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #e31b23;
+    color: #ffffff;
+    font-weight: bold;
+    font-size: 1em;
+    padding: 13px 24px;
+    border-radius: 5px;
+    box-shadow: 0 4px 12px rgba(227, 27, 35, 0.35);
+    transition: background 0.2s ease, transform 0.15s ease;
+    cursor: pointer;
+    overflow: hidden;
+  }
+  .fcc-paypal-wrap:hover {
+    background: #b8141b;
+    transform: translateY(-1px);
+  }
+  .fcc-paypal-label {
+    pointer-events: none;
+    letter-spacing: 0.3px;
+  }
+  /* Makes the real PayPal SDK button fill the red button invisibly so clicks trigger PayPal directly */
+  #donate-button-container {
+    position: absolute;
+    inset: 0;
+    opacity: 0.01;
+    cursor: pointer;
+  }
+  #donate-button,
+  #donate-button img,
+  #donate-button input {
+    width: 100% !important;
+    height: 100% !important;
+    cursor: pointer !important;
+  }
+
+  /* INSTANT FILTER TAB BAR */
+  .fcc-quick-nav {
+    background: #f4f4f4;
+    border: 1px solid #dddddd;
+    border-radius: 6px;
+    padding: 8px 10px;
+    margin-bottom: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .fcc-quick-link {
+    display: inline-block;
+    background: #ffffff;
+    color: #111111;
+    border: 1px solid #cccccc;
+    border-bottom: 3px solid #e31b23;
+    font-family: inherit;
+    font-size: 0.75em;
+    font-weight: bold;
+    padding: 5px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .fcc-quick-link:hover,
+  .fcc-quick-link.is-active {
+    background: #e31b23;
+    color: #ffffff;
+    border-color: #e31b23;
+  }
+  .fcc-is-hidden {
+    display: none !important;
+  }
+
+  .fcc-two-col {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin-bottom: 24px;
+  }
+  .fcc-panel {
+    flex: 1 1 420px;
+    background: #ffffff;
+    border: 1px solid #dddddd;
+    border-top: 5px solid #e31b23;
+    border-radius: 6px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .fcc-panel h3 {
+    margin: 0 0 10px 0;
+    font-size: 1.35em;
+    color: #111111;
+  }
+  .fcc-panel ul {
+    margin: 12px 0 20px 0;
+    padding-left: 18px;
+  }
+  .fcc-panel li {
+    margin-bottom: 6px;
+  }
+  .fcc-btn {
+    display: block;
+    text-align: center;
+    background: #e31b23;
+    color: #ffffff !important;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 12px 16px;
+    border-radius: 4px;
+    margin-bottom: 18px;
+  }
+  .fcc-btn:hover {
+    background: #b8141b;
+  }
+  .fcc-inline-bio {
+    background: #f9f9f9;
+    border-top: 2px solid #e2e2e2;
+    padding: 16px 18px;
+    border-radius: 0 0 4px 4px;
+    font-size: 0.95em;
+  }
+  .fcc-bio-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+  .fcc-bio-thumbs {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .fcc-bio-thumb {
+    width: 52px;
+    height: 68px;
+    object-fit: cover;
+    object-position: top center;
+    border-radius: 6px;
+    border: 2px solid #dddddd;
+  }
+  .fcc-inline-bio h4 {
+    margin: 0;
+    color: #e31b23;
+    font-size: 1.05em;
+  }
+  .fcc-inline-bio p {
+    margin: 0 0 12px 0;
+  }
+  .fcc-story-btn {
+    background: #111111;
+    color: #ffffff;
+    border: none;
+    padding: 9px 14px;
+    border-radius: 4px;
+    font-size: 0.9em;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  .fcc-story-btn:hover {
+    background: #333333;
+  }
+  .fcc-submit-box {
+    background: #111111;
+    color: #ffffff;
+    padding: 22px 26px;
+    border-radius: 6px;
+    margin-bottom: 28px;
+  }
+  .fcc-submit-box h3 {
+    margin: 0 0 8px 0;
+    color: #ffffff;
+    font-size: 1.2em;
+  }
+  .fcc-submit-box p {
+    margin: 0 0 14px 0;
+  }
+  .fcc-submit-box a {
+    color: #ff5a60;
+    font-weight: bold;
+  }
+  .fcc-submit-btn {
+    display: inline-block;
+    background: #e31b23;
+    color: #ffffff !important;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 11px 18px;
+    border-radius: 4px;
+  }
+  .fcc-submit-btn:hover {
+    background: #b8141b;
+  }
+  .fcc-full-panel {
+    background: #ffffff;
+    border: 1px solid #dddddd;
+    border-top: 5px solid #e31b23;
+    border-radius: 6px;
+    padding: 24px 28px;
+    margin-bottom: 28px;
+  }
+  .fcc-full-panel h3 {
+    margin: 0 0 8px 0;
+    font-size: 1.4em;
+    color: #111111;
+  }
+  .fcc-watson-header {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 14px;
+  }
+  .fcc-watson-photo {
+    width: 84px;
+    height: 105px;
+    object-fit: cover;
+    object-position: top center;
+    border-radius: 6px;
+    border: 2px solid #dddddd;
+    flex-shrink: 0;
+  }
+  .fcc-sponsor-tag {
+    display: inline-block;
+    background: #f2f2f2;
+    color: #333333;
+    font-size: 0.85em;
+    font-weight: bold;
+    padding: 4px 10px;
+    border-radius: 4px;
+    margin-bottom: 0;
+  }
+  .fcc-full-panel ul {
+    margin: 12px 0 18px 0;
+    padding-left: 20px;
+  }
+  .fcc-full-panel li {
+    margin-bottom: 6px;
+  }
+  .fcc-full-panel a {
+    color: #e31b23;
+    font-weight: bold;
+  }
+  .fcc-fund-note {
+    background: #f9f9f9;
+    border-left: 4px solid #111111;
+    padding: 14px 18px;
+    border-radius: 4px;
+    margin: 14px 0 18px 0;
+    font-size: 0.96em;
+  }
+
+  /* MODAL POPUP STYLES */
+  .fcc-modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.72);
+    z-index: 99999;
+    padding: 20px;
+    overflow-y: auto;
+    align-items: center;
+    justify-content: center;
+  }
+  .fcc-modal-backdrop.is-open {
+    display: flex;
+  }
+  .fcc-modal-dialog {
+    background: #ffffff;
+    color: #222222;
+    max-width: 720px;
+    width: 100%;
+    max-height: 86vh;
+    overflow-y: auto;
+    border-radius: 8px;
+    border-top: 6px solid #e31b23;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+    padding: 26px 30px;
+    position: relative;
+  }
+  .fcc-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    border-bottom: 1px solid #e5e5e5;
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+  }
+  .fcc-modal-header h3 {
+    margin: 0;
+    font-size: 1.35em;
+    color: #111111;
+  }
+  .fcc-modal-close {
+    background: #f2f2f2;
+    color: #111111;
+    border: none;
+    border-radius: 4px;
+    font-size: 1.2em;
+    font-weight: bold;
+    line-height: 1;
+    padding: 6px 11px;
+    cursor: pointer;
+  }
+  .fcc-modal-close:hover {
+    background: #e31b23;
+    color: #ffffff;
+  }
+  .fcc-modal-gallery {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin: 0 auto 18px auto;
+  }
+  .fcc-modal-photo {
+    max-width: 165px;
+    width: 100%;
+    height: 215px;
+    object-fit: cover;
+    object-position: top center;
+    border-radius: 6px;
+    border: 2px solid #e2e2e2;
+  }
+  .fcc-modal-body h4 {
+    margin: 18px 0 6px 0;
+    color: #e31b23;
+    font-size: 1.08em;
+  }
+  .fcc-modal-body p {
+    margin: 0 0 12px 0;
+  }
+  .fcc-modal-body ul {
+    margin: 6px 0 14px 0;
+    padding-left: 20px;
+  }
+  .fcc-modal-body li {
+    margin-bottom: 6px;
+  }
+  .fcc-modal-body a {
+    color: #e31b23;
+    font-weight: bold;
+  }
+  .fcc-modal-alert {
+    background: #fff5f5;
+    border-left: 4px solid #e31b23;
+    padding: 12px 16px;
+    border-radius: 4px;
+    margin: 12px 0;
+  }
+
+  @media (max-width: 768px) {
+    .fcc-panel {
+      flex: 1 1 100%;
+    }
+    .fcc-watson-header {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .fcc-modal-dialog {
+      padding: 20px;
+    }
+  }
+</style>
+
+<div class="fcc-scholarship-wrap">
+
+  <div class="fcc-section-banner">
+    <p>Supporting Southern Maryland youth through college scholarships for student-athletes and referees, alongside need-based player tuition assistance.</p>
+  </div>
+
+  <div class="fcc-donate-box">
+    <div class="fcc-donate-copy">
+      <h3>Support the FC Charles 1658 Scholarship Program &amp; Financial Aid</h3>
+      <p>Donate to support FC Charles 1658, expanding access to soccer and scholarships for young student-athletes in Southern Maryland.</p>
+    </div>
+
+    <div class="fcc-paypal-wrap">
+      <span class="fcc-paypal-label">&#9917; Donate</span>
+      <div id="donate-button-container">
+        <div id="donate-button"></div>
+        <script src="https://www.paypalobjects.com/donate/sdk/donate-sdk.js" charset="UTF-8"></script>
+        <script>
+          PayPal.Donation.Button({
+            env: 'production',
+            hosted_button_id: 'XWWGHRWM738U8',
+            image: {
+              src: 'https://www.paypalobjects.com/en_US/i/btn/btn_donateCC_LG.gif',
+              alt: 'Donate with PayPal button',
+              title: 'PayPal - The safer, easier way to pay online!'
+            }
+          }).render('#donate-button');
+        </script>
+      </div>
+    </div>
+  </div>
+
+  <!-- INSTANT FILTER TAB BAR -->
+  <nav class="fcc-quick-nav" aria-label="Filter program section">
+    <button type="button" class="fcc-quick-link is-active" data-filter="all" onclick="fccFilterSection('all', this)">Show All</button>
+    <button type="button" class="fcc-quick-link" data-filter="fcc-clagett" onclick="fccFilterSection('fcc-clagett', this)">Tommy Clagett (Girls)</button>
+    <button type="button" class="fcc-quick-link" data-filter="fcc-salazar" onclick="fccFilterSection('fcc-salazar', this)">CJ Salazar (Boys)</button>
+    <button type="button" class="fcc-quick-link" data-filter="fcc-watson" onclick="fccFilterSection('fcc-watson', this)">Don Watson (Referees)</button>
+    <button type="button" class="fcc-quick-link" data-filter="fcc-1658-fund" onclick="fccFilterSection('fcc-1658-fund', this)">The 1658 Fund (Financial Aid)</button>
+  </nav>
+
+  <!-- CLAGETT & SALAZAR SCHOLARSHIPS -->
+  <div id="fcc-two-col-wrap" class="fcc-two-col">
+
+    <!-- TOMMY CLAGETT COLUMN -->
+    <div id="fcc-clagett" class="fcc-panel">
+      <div>
+        <h3>Tommy Clagett Memorial Scholarship (Girls)</h3>
+        <p>Supports a female student-athlete who shows grit, sportsmanship, coachability, selfless service, and encouragement of others.</p>
+        <ul>
+          <li>Applicant details and athletic/community involvement</li>
+          <li>Three short essays (up to 250 words each)</li>
+          <li>One coach, teacher, or community mentor recommendation</li>
+          <li>Recipient announced at the Annual Clagett Cup Soccer Tournament</li>
+        </ul>
+      </div>
+      <div>
+        <a href="https://docs.google.com/document/d/e/2PACX-1vRoB9bT6N7lENDcT94js9wmN9-W-Q5j7e6sYoO34d0owHVkLW7vQeNO6Jrqo9VmVN9f0Fw-Xsl5q4bR/pub" target="_blank" rel="noopener noreferrer" class="fcc-btn">Tommy Clagett Application</a>
+        <div class="fcc-inline-bio">
+          <div class="fcc-bio-top">
+            <div class="fcc-bio-thumbs">
+              <img src="https://club-files.ottosport.ai/0kj5fmjjc3de9/6b04ad3ccbe65aa1322a65d8/Tommy1.JPG?CacheKey=1796397537" alt="James Tommy Clagett" class="fcc-bio-thumb">
+              <img src="https://club-files.ottosport.ai/0kj5fmjjc3de9/6b04ad3ccbe65aa1322a65d8/Tommy2.JPG?CacheKey=1796397537" alt="James Tommy Clagett" class="fcc-bio-thumb">
+            </div>
+            <h4>About James "Tommy" Clagett</h4>
+          </div>
+          <p>St. Mary’s Ryken multi-sport athlete in soccer and lacrosse (Groundball Award contender), East Carolina University graduate, and Gaghan Mechanical Executive Vice President. A devoted husband to Jill, "girl dad" to Zoey and Alaina, and La Plata Youth Soccer Association coach remembered for quiet service and grit.</p>
+          <button type="button" class="fcc-story-btn" onclick="fccOpenModal('fcc-modal-tommy')">Read Tommy's Full Story</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CJ SALAZAR COLUMN -->
+    <div id="fcc-salazar" class="fcc-panel">
+      <div>
+        <h3>CJ Salazar Memorial Scholarship (Boys)</h3>
+        <p>Supports an FC Charles athlete who demonstrates excellence across diverse passions, compassionate leadership, and youth/community service.</p>
+        <ul>
+          <li>Applicant details and athletic, extracurricular, and community involvement</li>
+          <li>Three short essays (up to 250 words each)</li>
+          <li>One coach, teacher, or community mentor recommendation</li>
+          <li>Recognized at the annual FC Charles end-of-year ceremonies and club celebrations</li>
+        </ul>
+      </div>
+      <div>
+        <a href="https://docs.google.com/document/d/e/2PACX-1vTBJ4WuxGRq1aJNKR_GPOYmmvqXqZcU8gu9EsYWo_S81uV4tPkg1rtnVliAr_lXi--TImXT7f8sGBzB/pub" target="_blank" rel="noopener noreferrer" class="fcc-btn">CJ Salazar Application</a>
+        <div class="fcc-inline-bio">
+          <div class="fcc-bio-top">
+            <div class="fcc-bio-thumbs">
+              <img src="https://club-files.ottosport.ai/0kj5fmjjc3de9/6b04ad3ccbe65aa1322a65d8/CjPhoto.PNG?CacheKey=1796397537" alt="Cyrus CJ Salazar Jr." class="fcc-bio-thumb">
+            </div>
+            <h4>About Cyrus "CJ" Salazar Jr.</h4>
+          </div>
+          <p>Second-degree Taekwondo black belt, Accokeek Stroke and Turn swimmer, FC Charles travel soccer captain, and Southern Maryland Christian Academy standout (school-record 28 goals, 7 assists, MISAL MVP, Mustang Award, #9 jersey retired). Known for playing piano by ear, a 3.92 GPA in dual enrollment at CSM, aspiring to be a neonatal nurse, and serving youth.</p>
+          <button type="button" class="fcc-story-btn" onclick="fccOpenModal('fcc-modal-cj')">Read CJ's Full Story</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- CLAGETT & SALAZAR SUBMISSION INFO -->
+  <div id="fcc-submit-wrap" class="fcc-submit-box">
+    <h3>How to Submit (Clagett &amp; Salazar Scholarships)</h3>
+    <p>All submissions must be uploaded through the Scholarship Submission Form below (as a single PDF including your completed application, short responses, and recommendation letter) or turned in directly to your team manager.</p>
+    <a href="https://docs.google.com/forms/d/e/1FAIpQLSdvBODPYPa2OdXRKyQX0hyh-QNaW9AdUQii0AWCJMYMK08ujw/viewform?usp=header" target="_blank" rel="noopener noreferrer" class="fcc-submit-btn">Open Scholarship Submission Form</a>
+  </div>
+
+  <!-- DON WATSON REFEREE SCHOLARSHIP -->
+  <div id="fcc-watson" class="fcc-full-panel">
+    <div class="fcc-watson-header">
+      <img src="https://fccharles1658.ottosport.ai/_files/college-resources/scholarships/DonWatson.jpg" alt="Don Watson" class="fcc-watson-photo">
+      <div>
+        <h3>Don Watson Memorial Referee Scholarship</h3>
+        <span class="fcc-sponsor-tag">Jointly Sponsored by FC Charles 1658 • La Plata Youth Soccer Association • Waldorf Soccer Club</span>
+      </div>
+    </div>
+    <p>Don Watson was a pivotal part of the growth and development of soccer in the Southern Maryland community. For 25 years, Don cultivated and mentored youth and adult referees to ensure fair and safe games regardless of the competitive level or format. In recognition of his incomparable dedication, FC Charles 1658, La Plata Youth Soccer Association (LPYSA), and Waldorf Soccer Club proudly sponsor this annual award for a graduating Charles County senior (Application Deadline: April 20; recipient announced each May).</p>
+    <p><strong>Eligibility &amp; Application Requirements (One winner selected by a panel of judges):</strong></p>
+    <ul>
+      <li>Must be a graduating high school senior</li>
+      <li>Must be a Charles County resident</li>
+      <li>Must have been a Capitol Area Soccer Referee Association (CASRA) referee for a minimum of two years (does not need to be an active referee at the time of application)</li>
+      <li>Must have a cumulative, weighted GPA of at least 3.00</li>
+      <li>A short 60–120 second video explaining why you became a referee and what benefit you received from it (videos may be shared to promote refereeing)</li>
+      <li>A picture of the applicant in a referee uniform</li>
+    </ul>
+    <p><strong>How to Apply / More Information:</strong> Submit your materials or reach out with questions to <a href="mailto:president@lpsoccer.org">president@lpsoccer.org</a>, <a href="mailto:president@waldorfsoccer.com">president@waldorfsoccer.com</a>, and <a href="mailto:info@fc1658.org">info@fc1658.org</a>.</p>
+  </div>
+
+  <!-- THE 1658 FUND (FINANCIAL AID) -->
+  <div id="fcc-1658-fund" class="fcc-full-panel">
+    <h3>The 1658 Fund: Player Financial Aid</h3>
+    <p>At FC Charles 1658, we are committed to making sure high-quality soccer is accessible to all families regardless of financial circumstances. Soccer is a game for all in Southern Maryland, and the 1658 Fund is dedicated to removing barriers and providing need-based financial assistance.</p>
+    <div class="fcc-fund-note">
+      <strong>Quick Highlights:</strong> Maximum total household annual income of <strong>$60,000</strong> • Assistance capped at up to <strong>30%</strong> of individual player fees • Decisions targeted by <strong>July 31</strong>.
+    </div>
+    <button type="button" class="fcc-story-btn" onclick="fccOpenModal('fcc-modal-1658-fund')">View Full 1658 Fund Guidelines &amp; Eligibility</button>
+  </div>
+
+</div>
+
+<!-- TOMMY CLAGETT STORY MODAL -->
+<div id="fcc-modal-tommy" class="fcc-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="fcc-tommy-title" onclick="fccBackdropClose(event, 'fcc-modal-tommy')">
+  <div class="fcc-modal-dialog">
+    <div class="fcc-modal-header">
+      <h3 id="fcc-tommy-title">The Legacy of Tommy Clagett: Scholar-Athlete, Mentor, and Devoted Father</h3>
+      <button type="button" class="fcc-modal-close" aria-label="Close" onclick="fccCloseModal('fcc-modal-tommy')">&times;</button>
+    </div>
+    <div class="fcc-modal-body">
+      <div class="fcc-modal-gallery">
+        <img src="https://club-files.ottosport.ai/0kj5fmjjc3de9/6b04ad3ccbe65aa1322a65d8/Tommy1.JPG?CacheKey=1796397537" alt="James Tommy Clagett" class="fcc-modal-photo">
+        <img src="https://club-files.ottosport.ai/0kj5fmjjc3de9/6b04ad3ccbe65aa1322a65d8/Tommy2.JPG?CacheKey=1796397537" alt="James Tommy Clagett" class="fcc-modal-photo">
+      </div>
+      <p>James "Tommy" Clagett was a naturally gifted athlete whose passion for sports, community, and service defined the exceptional man he was. His journey with soccer began early in youth club sports, where his talent excelled and he forged life-long friendships that lasted a lifetime.</p>
+
+      <h4>&#127891; A Star Athlete at St. Mary's Ryken High School</h4>
+      <p>Tommy was a proud 2000 graduate of St. Mary's Ryken High School, where he established himself as a star multi-sport athlete in both soccer and lacrosse:</p>
+      <ul>
+        <li><strong>In Soccer:</strong> He was a standout, high-impact player on the varsity soccer team starting in his freshman year.</li>
+        <li><strong>In Lacrosse:</strong> Though he had never picked up a lacrosse stick before high school, Tommy’s open-mindedness, natural athletic drive, and determination propelled him to success. By his senior year, he had become one of the team's top players, consistently recognized for his hustle, grit, and competitive spirit as a top contender for the team's prestigious Groundball Award.</li>
+      </ul>
+
+      <h4>&#128188; Professional Leadership &amp; Community Spirit</h4>
+      <p>After graduating from East Carolina University in 2005, Tommy brought his relentless work ethic to the professional sector. During his tenure with Gaghan Mechanical, Inc., he rose to the position of Executive Vice President. Beyond his business acumen, Tommy’s leadership style and genuine care for others were instrumental in shaping the tight-knit, family-first culture that defines the company today.</p>
+      <p>He was a highly respected, hard-working go-getter who took immense pride in the quality of his work and in performing quiet, impactful acts of service to show others he cared.</p>
+
+      <h4>&#128104;&#8205;&#128105;&#8205;&#128103;&#8205;&#128102; A Devoted Family Man and "Girl Dad"</h4>
+      <p>In 2015, Tommy married the love of his life, Jill. Over nine wonderful years of marriage, they raised two beautiful daughters, Zoey and Alaina. Of all his professional and athletic achievements, none meant more to Tommy than being a "girl dad."</p>
+      <p>Tommy was actively and passionately involved in every aspect of his daughters' lives. As a patient, encouraging youth coach with the La Plata Youth Soccer Association, he coached both of his daughters and many of their close friends. He found immense joy in sharing his lifelong skills with the local youth soccer community and was incredibly proud to watch his daughters hone their skills in the very sport he grew up loving.</p>
+
+      <h4>&#128330; Carrying the Legacy Forward</h4>
+      <p>Tragically, in January 2025, Tommy’s life was cut short when he was among 67 people killed in a plane crash while returning from a hunting trip in Kansas.</p>
+      <p>In the wake of this profound loss, Tommy's family, friends, and the Southern Maryland soccer community have committed to keeping his generous spirit alive. To honor him, his soccer family at FC Charles established the Annual Clagett Cup, a memorial soccer tournament dedicated to celebrating his memory, his love for the game, and his community-first mindset.</p>
+      <p>Today, the FC Charles Scholarship stands as a permanent tribute to Tommy Clagett. This award celebrates the beautiful life he lived and the great man he was, ensuring that his legacy of hard work, sportsmanship, and selfless service continues to lift up the next generation of student-athletes.</p>
+    </div>
+  </div>
+</div>
+
+<!-- CJ SALAZAR STORY MODAL -->
+<div id="fcc-modal-cj" class="fcc-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="fcc-cj-title" onclick="fccBackdropClose(event, 'fcc-modal-cj')">
+  <div class="fcc-modal-dialog">
+    <div class="fcc-modal-header">
+      <h3 id="fcc-cj-title">The Legacy of Cyrus "CJ" Salazar Jr.: Leader, Champion, and Compassionate Friend</h3>
+      <button type="button" class="fcc-modal-close" aria-label="Close" onclick="fccCloseModal('fcc-modal-cj')">&times;</button>
+    </div>
+    <div class="fcc-modal-body">
+      <div class="fcc-modal-gallery">
+        <img src="https://club-files.ottosport.ai/0kj5fmjjc3de9/6b04ad3ccbe65aa1322a65d8/CjPhoto.PNG?CacheKey=1796397537" alt="Cyrus CJ Salazar Jr." class="fcc-modal-photo">
+      </div>
+      <p>Cyrus Salazar Jr., affectionately known as CJ, lived a life defined by an extraordinary passion for life, a rare drive for excellence, and a remarkable ability to lift up everyone around him. Born on November 26, 2006, arriving one month early as a Thanksgiving baby, CJ embraced every moment of his life with enthusiasm, purpose, and joy.</p>
+
+      <h4>&#127942; A Gifted Multi-Sport Athlete and Captain</h4>
+      <p>CJ was a naturally gifted multi-sport athlete who found immense success across several disciplines through dedication and perseverance:</p>
+      <ul>
+        <li><strong>In Martial Arts:</strong> He earned his second-degree black belt in Taekwondo, demonstrating years of focus and personal discipline.</li>
+        <li><strong>In Swimming:</strong> As a member of the Accokeek Stroke and Turn Swim Team, he received the All-Around Achievement Award, highlighting his athletic versatility.</li>
+        <li><strong>In Soccer &amp; Futsal:</strong> Soccer quickly became his ultimate passion. His competitive drive led him to become the captain of his FC Charles travel team, where he inspired teammates through both his competitive spirit and exemplary sportsmanship.</li>
+      </ul>
+
+      <h4>&#127891; High School Triumph &amp; Historic Milestones</h4>
+      <p>As a senior at Southern Maryland Christian Academy, CJ put together a historic soccer season that cemented his athletic legacy. He received the Golden Boot Award after scoring a school-record 28 goals and contributing 7 assists. CJ was named the Metro Independent School Athletic League (MISAL) Most Valuable Player for both the regular season and tournament championship, leading his team to a league title.</p>
+      <p>He was selected to the MISAL First Team and received the prestigious Mustang Award for his positive influence both on and off the field. In recognition of his lasting impact, CJ’s Southern Maryland Christian Academy jersey number 9 has been retired.</p>
+
+      <h4>&#127929; Musical Gifts and Creative Academic Resilience</h4>
+      <p>Beyond the athletic fields, CJ was a highly talented musician who could learn complex songs by ear after hearing them only once. He loved playing the piano and sharing his music with others, earning honors at the Twenty-Fifth Annual Sonatina and Sonata Festival.</p>
+      <p>Academically, CJ approached learning with the same determination he brought to sports. A creative thinker, he would often use piano breaks to clear his mind during tough study sessions. Through his resilience, he maintained a 3.92 GPA while participating in dual enrollment at the College of Southern Maryland. His dream was to become a neonatal nurse, a career path that perfectly captured his deeply compassionate, nurturing heart.</p>
+
+      <h4>&#127775; A Servant’s Heart and Devoted Brother</h4>
+      <p>What truly set CJ apart was how deeply and wholeheartedly he loved people. Being a big brother was one of his greatest joys, and he dedicated himself to encouraging, teaching, and caring for his younger siblings. He looked forward to becoming a father one day because nurturing others came so naturally to him.</p>
+      <p>CJ committed himself to serving his community. He coached youth soccer, taught swimming lessons, worked as a lifeguard, officiated soccer and futsal matches as a referee, and volunteered in his church nursery and Vacation Bible School. He possessed an extraordinary gift for making every person feel seen, valued, and special. His infectious smile, sense of humor, and playful spirit brought people together through spontaneous dance parties, laughter, and genuine, loyal friendship.</p>
+
+      <h4>&#128330; An Enduring Legacy of Light</h4>
+      <p>On December 5, 2023, CJ tragically passed away from injuries sustained in a car accident on Bensville Road. Though his life was cut short, the legacy CJ left behind continues to inspire the Southern Maryland community. He led by example, inspiring his siblings to pursue soccer, swimming, martial arts, and music, while showing everyone what it means to treat others with kindness, respect, and compassion.</p>
+      <p>Today, the FC Charles Scholarship stands as a permanent tribute to CJ Salazar. This award honors his legacy of leadership, service, excellence, and compassion, ensuring his light continues to guide and support youth soccer players on and off the pitch.</p>
+    </div>
+  </div>
+</div>
+
+<!-- 1658 FUND FINANCIAL AID MODAL -->
+<div id="fcc-modal-1658-fund" class="fcc-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="fcc-1658-fund-title" onclick="fccBackdropClose(event, 'fcc-modal-1658-fund')">
+  <div class="fcc-modal-dialog">
+    <div class="fcc-modal-header">
+      <h3 id="fcc-1658-fund-title">The 1658 Fund: Financial Aid Program Details</h3>
+      <button type="button" class="fcc-modal-close" aria-label="Close" onclick="fccCloseModal('fcc-modal-1658-fund')">&times;</button>
+    </div>
+    <div class="fcc-modal-body">
+      <p>At FC Charles 1658, we are committed to making sure high-quality soccer is accessible to all families regardless of financial circumstances. Soccer is a game for all in Southern Maryland, and the 1658 Fund is dedicated to removing barriers and providing financial assistance.</p>
+      <p>Thank you for your interest in the FC Charles 1658 financial aid program. By choosing this payment option, no payment is required at this time, and your child's roster spot will be held.</p>
+
+      <h4>Income Eligibility</h4>
+      <p>Our financial aid program is based entirely on actual financial need and budgeted dollars approved by the executive board. The <strong>MAXIMUM allowable TOTAL household annual income to qualify is $60,000</strong>. If your total household income is higher than $60,000 annually, please go back and select another payment option, pay in full or in monthly installments.</p>
+
+      <div class="fcc-modal-alert">
+        <h4>Tax Verification Requirement</h4>
+        <p style="margin-bottom:0;">Applicants <strong>MUST</strong> send a scanned copy of page 1 of their IRS 1040 tax return no later than <strong>July 15 of each calendar year</strong> to <a href="mailto:info@fc1658.org">info@fc1658.org</a> for income verification, with the <strong>player's name in the subject line</strong>. The player's name must appear as a dependent on the 1040. Applicants filing as "Head of Household" must include IRS 1040 forms for all other individuals providing support to that player, and total annual income must be less than $60,000.</p>
+      </div>
+
+      <h4>Award Cap &amp; Notification Timeline</h4>
+      <ul>
+        <li>Financial aid is capped at up to <strong>30%</strong> of an individual player's fees.</li>
+        <li>If approved, this amount is deducted from your total fee, and you will then arrange payment for the remaining balance.</li>
+        <li>We plan to notify families of all financial aid decisions by <strong>July 31</strong>.</li>
+      </ul>
+
+      <p>Please email <a href="mailto:info@fc1658.org">info@fc1658.org</a> with any questions.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  function fccFilterSection(selection, btn) {
+    // Update active tab highlight
+    var tabs = document.querySelectorAll(".fcc-quick-link");
+    tabs.forEach(function(tab) {
+      tab.classList.remove("is-active");
+    });
+    if (btn) {
+      btn.classList.add("is-active");
+    }
+
+    var twoCol = document.getElementById("fcc-two-col-wrap");
+    var clagett = document.getElementById("fcc-clagett");
+    var salazar = document.getElementById("fcc-salazar");
+    var submitBox = document.getElementById("fcc-submit-wrap");
+    var watson = document.getElementById("fcc-watson");
+    var fund = document.getElementById("fcc-1658-fund");
+
+    if (selection === "all") {
+      twoCol.classList.remove("fcc-is-hidden");
+      clagett.classList.remove("fcc-is-hidden");
+      salazar.classList.remove("fcc-is-hidden");
+      submitBox.classList.remove("fcc-is-hidden");
+      watson.classList.remove("fcc-is-hidden");
+      fund.classList.remove("fcc-is-hidden");
+      return;
+    }
+
+    // Hide everything first
+    twoCol.classList.add("fcc-is-hidden");
+    clagett.classList.add("fcc-is-hidden");
+    salazar.classList.add("fcc-is-hidden");
+    submitBox.classList.add("fcc-is-hidden");
+    watson.classList.add("fcc-is-hidden");
+    fund.classList.add("fcc-is-hidden");
+
+    // Show selected item (and keep the How to Submit box visible for Clagett & Salazar)
+    if (selection === "fcc-clagett") {
+      twoCol.classList.remove("fcc-is-hidden");
+      clagett.classList.remove("fcc-is-hidden");
+      submitBox.classList.remove("fcc-is-hidden");
+    } else if (selection === "fcc-salazar") {
+      twoCol.classList.remove("fcc-is-hidden");
+      salazar.classList.remove("fcc-is-hidden");
+      submitBox.classList.remove("fcc-is-hidden");
+    } else if (selection === "fcc-watson") {
+      watson.classList.remove("fcc-is-hidden");
+    } else if (selection === "fcc-1658-fund") {
+      fund.classList.remove("fcc-is-hidden");
+    }
+  }
+
+  function fccOpenModal(modalId) {
+    var modal = document.getElementById(modalId);
+    if (modal) {
+      modal.classList.add("is-open");
+      document.body.style.overflow = "hidden";
+    }
+  }
+
+  function fccCloseModal(modalId) {
+    var modal = document.getElementById(modalId);
+    if (modal) {
+      modal.classList.remove("is-open");
+      document.body.style.overflow = "";
+    }
+  }
+
+  function fccBackdropClose(event, modalId) {
+    if (event.target && event.target.id === modalId) {
+      fccCloseModal(modalId);
+    }
+  }
+
+  document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+      var openModals = document.querySelectorAll(".fcc-modal-backdrop.is-open");
+      openModals.forEach(function(modal) {
+        modal.classList.remove("is-open");
+      });
+      document.body.style.overflow = "";
+    }
+  });
+</script>
